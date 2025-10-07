@@ -1,0 +1,2068 @@
+patterns:
+  ssn:
+    id: ssn
+    type: ssn
+    pattern: \b(?!000|666|9\d{2})([0-8]\d{2}|7([0-6]\d|7[012]))[-]\d{2}[-]\d{4}\b
+    fuzzy_pattern: \b(?!000|666|9\d{2})([0-8]\d{2}|7([0-6]\d|7[012]))[\s\-]*\d{2}[\s\-]*\d{4}\b
+    validation_info: Avoid ranges like 000-XX-XXXX, XXX-00-XXXX, XXX-XX-0000; no 666
+      or 900-999 in first three digits
+    confidence: 0.9
+  pan:
+    id: pan
+    type: pan
+    pattern: \b(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|6(?:011|5[0-9]{2})[0-9]{12}|(?:2131|1800|35\d{3})\d{11})\b
+    fuzzy_pattern: \b(?:\d[\s\-]*?){13,19}\b
+    validation_info: Luhn algorithm checksum
+    confidence: 0.8
+  iban:
+    id: iban
+    type: iban
+    pattern: \b[A-Z]{2}[0-9]{2}(?:[ ]?[0-9]{4}){4}(?!(?:[ ]?[0-9]){3})([ ]?[0-9]{1,2})?\b
+    fuzzy_pattern: (?:(?:IT|SM)\d{2}[\w]\d{22}|CY\d{2}[\w]\d{23}|NL\d{2}[\w]{4}\d{10}|LV\d{2}[\w]{4}\d{13}|(?:BG|BH|GB|IE)\d{2}[\w]{4}\d{14}|GI\d{2}[\w]{4}\d{15}|RO\d{2}[\w]{4}\d{16}|KW\d{2}[\w]{4}\d{22}|MT\d{2}[\w]{4}\d{23}|NO\d{13}|(?:DK|FI|GL|FO)\d{16}|MK\d{17}|(?:AT|EE|KZ|LU|XK)\d{18}|(?:BA|HR|LI|CH|CR)\d{19}|(?:GE|DE|LT|ME|RS)\d{20}|IL\d{21}|(?:AD|CZ|ES|MD|SA)\d{22}|PT\d{23}|(?:BE|IS)\d{24}|(?:FR|MR|MC)\d{25}|(?:AL|DO|LB|PL)\d{26}|(?:AZ|HU)\d{27}|(?:GR|MU)\d{28})
+    validation_info: MOD-97 checksum
+    confidence: 0.9
+  bank_routing:
+    id: bank_routing
+    type: routing
+    pattern: \b(0[0-9]|1[0-2]|2[1-9]|3[0-2]|6[1-9]|7[0-2]|80)\d{7}\b
+    fuzzy_pattern: \b\d{9}\b
+    validation_info: "Checksum: 3*d1 + 7*d2 + 1*d3 + 3*d4 + 7*d5 + 1*d6 + 3*d7 + 7*d8\
+      \ + 1*d9 \xE2\u2030\xA1 0 mod 10"
+    confidence: 0.7
+  phone:
+    id: phone
+    type: phone
+    pattern: \b(?:\+?[1-9]{1,3}?[-.\s]?)?\(?[1-9]\d{1,2}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b
+    fuzzy_pattern: \b(?:\+?\d{1,3}[\s\-]*)?(\(?\d{3}\)?[\s\-]*)\d{3}[\s\-]*\d{4}\b
+    validation_info: none
+    confidence: 0.6
+  email:
+    id: email
+    type: email
+    pattern: \b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b
+    fuzzy_pattern: \b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b
+    validation_info: none
+    confidence: 0.9
+  ipv4:
+    id: ipv4
+    type: ip
+    pattern: \b(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\b
+    fuzzy_pattern: \b(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\b
+    validation_info: none
+    confidence: 0.8
+  ipv6:
+    id: ipv6
+    type: ip
+    pattern: \b(?:[0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}\b
+    fuzzy_pattern: \b(?:[0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}\b
+    validation_info: none
+    confidence: 0.8
+  name:
+    id: name
+    type: name
+    pattern: \b([A-Z][a-z]+)\s([A-Z][a-z]+)(?:\s([A-Z][a-z]+))?\b
+    fuzzy_pattern: \b([A-Z][a-z]+)[\s\-]+([A-Z][a-z]+)(?:[\s\-]+([A-Z][a-z]+))?\b
+    validation_info: none
+    confidence: 0.5
+  address:
+    id: address
+    type: address
+    pattern: \d{1,5}\s\w+\s(\b\w*\b\s){1,2}\w*\.?
+    fuzzy_pattern: \d{1,5}[\s\-]+\w+[\s\-]+(\b\w*\b[\s\-]+){1,2}\w*\.?
+    validation_info: none
+    confidence: 0.4
+  passport:
+    id: passport
+    type: passport
+    pattern: \b[A-Z]{1,2}[0-9]{6,9}\b
+    fuzzy_pattern: \b[A-Z]{1,2}[\s\-]*[0-9]{6,9}\b
+    validation_info: none
+    confidence: 0.6
+  drivers_license:
+    id: drivers_license
+    type: drivers_license
+    pattern: \b[A-Z]{1,2}[-\s]?\d{3,7}[-\s]?\d{3,7}\b
+    fuzzy_pattern: \b[A-Z]{1,2}[\s\-]*\d{3,7}[\s\-]*\d{3,7}\b
+    validation_info: none
+    confidence: 0.5
+  jwt:
+    id: jwt
+    type: jwt
+    pattern: \b(eyJ[A-Za-z0-9_-]{2,}\.[A-Za-z0-9_-]{2,}\.[A-Za-z0-9_-]{2,})\b
+    fuzzy_pattern: \b(eyJ[A-Za-z0-9_-]{2,}\.[A-Za-z0-9_-]{2,}\.[A-Za-z0-9_-]{2,})\b
+    validation_info: none
+    confidence: 0.9
+  api_token:
+    id: api_token
+    type: secret
+    pattern: \b[A-Za-z0-9]{32,}\b
+    fuzzy_pattern: \b[A-Za-z0-9]{32,}\b
+    validation_info: none
+    confidence: 0.3
+  aws_access_key:
+    id: aws_access_key
+    type: secret
+    pattern: \bAKIA[0-9A-Z]{16}\b
+    fuzzy_pattern: \bAKIA[0-9A-Z]{16}\b
+    validation_info: none
+    confidence: 0.8
+  aus_tfn:
+    id: aus_tfn
+    type: tfn
+    pattern: \b\d{8,9}\b
+    fuzzy_pattern: \b\d{8,9}\b
+    validation_info: 'Weighted checksum: (d1*1 + d2*4 + d3*3 + d4*7 + d5*5 + d6*8
+      + d7*6 + d8*10 + d9*9) mod 11 == 0'
+    confidence: 0.8
+  can_sin:
+    id: can_sin
+    type: sin
+    pattern: \b\d{3}-\d{3}-\d{3}\b
+    fuzzy_pattern: \b\d{3}[\s\-]*\d{3}[\s\-]*\d{3}\b
+    validation_info: 'Luhn algorithm modified for SIN: double every second digit,
+      sum digits, check mod 10 == 0'
+    confidence: 0.85
+  mac_address:
+    id: mac_address
+    type: mac_address
+    pattern: \b([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})\b
+    fuzzy_pattern: \b([0-9A-Fa-f]{2}[\s:;\-]*){5}([0-9A-Fa-f]{2})\b
+    validation_info: Ensure valid hexadecimal pairs; exclude multicast addresses if
+      needed (first bit of first octet)
+    confidence: 0.7
+  google_api_key:
+    id: google_api_key
+    type: secret
+    pattern: \bAIza[0-9A-Za-z-_]{35}\b
+    fuzzy_pattern: \bAIza[0-9A-Za-z-_]{35}\b
+    validation_info: Starts with 'AIza', exactly 39 characters total
+    confidence: 0.9
+  stripe_api_key:
+    id: stripe_api_key
+    type: secret
+    pattern: \b(sk|pk)_(live|test)_[0-9a-zA-Z]{24,}\b
+    fuzzy_pattern: \b(sk|pk)_(live|test)_[0-9a-zA-Z]{24,}\b
+    validation_info: Prefix 'sk_' or 'pk_' followed by 'live' or 'test'
+    confidence: 0.9
+  health_insurance_number:
+    id: health_insurance_number
+    type: health_insurance
+    pattern: \b[A-Z0-9]{8,12}\b
+    fuzzy_pattern: \b[A-Z0-9\s\-]{8,12}\b
+    validation_info: Contextual check for health-related keywords nearby
+    confidence: 0.5
+  ssl_private_key:
+    id: ssl_private_key
+    type: secret
+    pattern: \b-----BEGIN\sPRIVATE\sKEY-----[^-]+-----END\sPRIVATE\sKEY-----\b
+    fuzzy_pattern: \b-----BEGIN\sPRIVATE\sKEY-----[^\n]*\n(?:[^\n]*\n)+?-----END\sPRIVATE\sKEY-----\b
+    validation_info: none
+    confidence: 0.95
+  tin:
+    id: tin
+    type: national_id
+    pattern: \b[0-9]{2}-[0-9]{7}\b
+    fuzzy_pattern: \b[0-9]{2}[\s\-]*[0-9]{7}\b
+    validation_info: First two digits must be valid EIN/ITIN prefix (e.g., 01-99 for
+      EIN, 9XX for ITIN)
+    confidence: 0.8
+  swift_code:
+    id: swift_code
+    type: routing
+    pattern: \b[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}(?:[A-Z0-9]{3})?\b
+    fuzzy_pattern: \b[A-Z]{4}[\s\-]*[A-Z]{2}[\s\-]*[A-Z0-9]{2}(?:[\s\-]*[A-Z0-9]{3})?\b
+    validation_info: First 4 characters are bank code, next 2 are country code, optional
+      3 for branch
+    confidence: 0.85
+  uk_nino:
+    id: uk_nino
+    type: nino
+    pattern: \b[A-CEGHJ-PR-TW-Z]{2}[0-9]{6}[A-D]\b
+    fuzzy_pattern: \b[A-CEGHJ-PR-TW-Z]{2}[\s\-]*[0-9]{6}[\s\-]*[A-D]\b
+    validation_info: First two letters must not be BG, GB, NK, KN, TN, NT, ZZ; last
+      letter A-D
+    confidence: 0.9
+  cvv:
+    id: cvv
+    type: secret
+    pattern: \b[0-9]{3,4}\b
+    fuzzy_pattern: \b[0-9]{3,4}\b
+    validation_info: Contextual check near PAN or card-related keywords; 3 digits
+      for Visa/Mastercard, 4 for Amex
+    confidence: 0.4
+  oauth_token:
+    id: oauth_token
+    type: secret
+    pattern: \b(?:access_token|bearer)\s*=\s*[A-Za-z0-9\-._~+/]{20,}\b
+    fuzzy_pattern: \b(?:access_token|bearer)[\s]*=[\s]*[A-Za-z0-9\-._~+/]{20,}\b
+    validation_info: none
+    confidence: 0.7
+  password:
+    id: password
+    type: secret
+    pattern: \b(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*?&]{8,}\b
+    fuzzy_pattern: \b(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*?&]{8,}\b
+    validation_info: Requires at least one letter and one number, minimum 8 characters
+    confidence: 0.3
+  github_token:
+    id: github_token
+    type: secret
+    pattern: \bghp_[A-Za-z0-9]{36}\b|\bgho_[A-Za-z0-9]{36}\b|\bghu_[A-Za-z0-9]{36}\b|\bghs_[A-Za-z0-9]{36}\b|\bghr_[A-Za-z0-9]{76}\b
+    fuzzy_pattern: \bgh[pous]_[A-Za-z0-9]{36,76}\b
+    validation_info: 'GitHub tokens have specific prefixes: ghp_ (personal), gho_
+      (OAuth), ghu_ (user), ghs_ (server), ghr_ (refresh)'
+    confidence: 0.95
+  slack_token:
+    id: slack_token
+    type: secret
+    pattern: \bxoxb-[0-9]{12}-[0-9]{12}-[A-Za-z0-9]{24}\b|\bxoxa-[0-9]+-[0-9]+-[0-9]+-[A-Za-z0-9]+\b|\bxoxp-[0-9]+-[0-9]+-[0-9]+-[A-Za-z0-9]+\b
+    fuzzy_pattern: \bxox[bap]-[0-9A-Za-z\-]{20,}\b
+    validation_info: 'Slack tokens: xoxb- (bot), xoxa- (app), xoxp- (user)'
+    confidence: 0.9
+  discord_token:
+    id: discord_token
+    type: secret
+    pattern: \b[MN][A-Za-z\d]{23}\.[\w-]{6}\.[\w-]{27}\b|\bmfa\.[\w-]{84}\b
+    fuzzy_pattern: \b[MN][A-Za-z\d]{23}\.[\w\-]{6}\.[\w\-]{27}\b
+    validation_info: 'Discord bot tokens follow format: [MN]XXXXXXXXXXXXXXXXXXXXXXX.XXXXXX.XXXXXXXXXXXXXXXXXXXXXXXXXXX'
+    confidence: 0.9
+  database_url:
+    id: database_url
+    type: secret
+    pattern: \b(?:postgres|mysql|mongodb|redis)://[^:\s]+:[^@\s]+@[^:\s/]+(?::\d+)?(?:/[^\s]*)?\b
+    fuzzy_pattern: \b(?:postgres|mysql|mongodb|redis)://[^\s]+\b
+    validation_info: Check for embedded credentials in database URLs
+    confidence: 0.8
+  vin:
+    id: vin
+    type: national_id
+    pattern: \b[A-HJ-NPR-Z0-9]{17}\b
+    fuzzy_pattern: \b[A-HJ-NPR-Z0-9\s\-]{17,20}\b
+    validation_info: 17 characters, excludes I, O, Q; 9th position is check digit
+      using mod-11 algorithm
+    confidence: 0.7
+  imei:
+    id: imei
+    type: national_id
+    pattern: \b[0-9]{15}\b|\b[0-9]{14}\b
+    fuzzy_pattern: \b[0-9]{14,15}\b|\b[0-9]{2}[\s\-]*[0-9]{6}[\s\-]*[0-9]{6}[\s\-]*[0-9]?\b
+    validation_info: Luhn algorithm for 15-digit IMEI, 14-digit without check digit
+    confidence: 0.8
+  bitcoin_address:
+    id: bitcoin_address
+    type: secret
+    pattern: \b[13][a-km-zA-HJ-NP-Z1-9]{25,34}\b|\bbc1[a-z0-9]{39,59}\b
+    fuzzy_pattern: \b[13bc][a-km-zA-HJ-NP-Z0-9]{25,59}\b
+    validation_info: Base58 encoding for legacy (1...) and P2SH (3...), Bech32 for
+      native SegWit (bc1...)
+    confidence: 0.85
+  ethereum_address:
+    id: ethereum_address
+    type: secret
+    pattern: \b0x[a-fA-F0-9]{40}\b
+    fuzzy_pattern: \b0x[a-fA-F0-9]{40}\b
+    validation_info: 40 hexadecimal characters after 0x prefix; optional EIP-55 checksum
+      validation
+    confidence: 0.9
+  medicare_number:
+    id: medicare_number
+    type: health_insurance
+    pattern: \b[1-9][AC-HJKMNP-RT-Y][AC-HJKMNP-RT-Y0-9][0-9][AC-HJKMNP-RT-Y][AC-HJKMNP-RT-Y0-9][0-9][AC-HJKMNP-RT-Y]{2}[0-9]{2}\b
+    fuzzy_pattern: \b[1-9][AC-HJKMNP-RT-Y0-9\s\-]{10,13}\b
+    validation_info: 'New format MBI: 1N2N3N4N5N6N7N8A9A0N (N=numeric, A=alpha, no
+      S,L,O,I,B,Z)'
+    confidence: 0.85
+  dea_number:
+    id: dea_number
+    type: prescription_rx
+    pattern: \b[ABCDEFGHJKLMNPRSTUX][ABCDEFGHJKLMNPRSTUX0-9][0-9]{7}\b
+    fuzzy_pattern: \b[ABCDEFGHJKLMNPRSTUX][ABCDEFGHJKLMNPRSTUX0-9\s\-]{8,10}\b
+    validation_info: 'Check digit calculation: (1st + 3rd + 5th) + 2*(2nd + 4th +
+      6th) mod 10 == 7th digit'
+    confidence: 0.8
+  npi:
+    id: npi
+    type: mrn
+    pattern: \b[1-9]\d{9}\b
+    fuzzy_pattern: \b[1-9]\d{9}\b|\b[1-9][\s\-]*\d{9}\b
+    validation_info: 10-digit number, Luhn algorithm check digit (mod 10)
+    confidence: 0.7
+  itin:
+    id: itin
+    type: national_id
+    pattern: \b9[0-8][0-9]-[0-9]{2}-[0-9]{4}\b
+    fuzzy_pattern: \b9[0-8][0-9][\s\-]*[0-9]{2}[\s\-]*[0-9]{4}\b
+    validation_info: Format 9XX-XX-XXXX where XX is 03-99 (excluding 00)
+    confidence: 0.85
+  ptin:
+    id: ptin
+    type: national_id
+    pattern: \bP[0-9]{8}\b
+    fuzzy_pattern: \bP[\s\-]*[0-9]{8}\b
+    validation_info: Format P followed by 8 digits
+    confidence: 0.9
+  rsa_private_key:
+    id: rsa_private_key
+    type: secret
+    pattern: '-----BEGIN RSA PRIVATE KEY-----[\s\S]*?-----END RSA PRIVATE KEY-----'
+    fuzzy_pattern: '-----BEGIN[\s]*RSA[\s]*PRIVATE[\s]*KEY-----[\s\S]*?-----END[\s]*RSA[\s]*PRIVATE[\s]*KEY-----'
+    validation_info: PEM format RSA private key
+    confidence: 0.95
+  aws_secret_key:
+    id: aws_secret_key
+    type: secret
+    pattern: \b[A-Za-z0-9/+=]{40}\b
+    fuzzy_pattern: \b[A-Za-z0-9/+=\s\-]{40,44}\b
+    validation_info: 40 character base64-encoded string, contextual check near AWS
+      access keys
+    confidence: 0.4
+  firebase_url:
+    id: firebase_url
+    type: secret
+    pattern: \bhttps://[a-z0-9\-]+\.firebaseio\.com\b
+    fuzzy_pattern: \bhttps://[a-z0-9\-]+\.firebaseio\.com\b
+    validation_info: Firebase realtime database URL format
+    confidence: 0.9
+  twillio_sid:
+    id: twillio_sid
+    type: secret
+    pattern: \bAC[a-z0-9]{32}\b
+    fuzzy_pattern: \bAC[a-z0-9]{32}\b
+    validation_info: Twilio Account SID starts with AC followed by 32 hex chars
+    confidence: 0.9
+  sendgrid_key:
+    id: sendgrid_key
+    type: secret
+    pattern: \bSG\.[a-zA-Z0-9_\-]{22}\.[a-zA-Z0-9_\-]{43}\b
+    fuzzy_pattern: \bSG\.[a-zA-Z0-9_\-]{22}\.[a-zA-Z0-9_\-]{43}\b
+    validation_info: SendGrid API key format SG.XXXXXX.XXXXXX
+    confidence: 0.95
+  mailgun_key:
+    id: mailgun_key
+    type: secret
+    pattern: \bkey-[a-f0-9]{32}\b
+    fuzzy_pattern: \bkey-[a-f0-9]{32}\b
+    validation_info: Mailgun API key format key- followed by 32 hex chars
+    confidence: 0.9
+  french_nir:
+    id: french_nir
+    type: national_id
+    pattern: \b[12][0-9]{2}(0[1-9]|1[0-2])(0[1-9]|[12][0-9]|3[01])[0-9]{3}[0-9]{3}[0-9]{2}\b
+    fuzzy_pattern: \b[12][0-9]{2}[\s\-]*(0[1-9]|1[0-2])[\s\-]*(0[1-9]|[12][0-9]|3[01])[\s\-]*[0-9]{3}[\s\-]*[0-9]{3}[\s\-]*[0-9]{2}\b
+    validation_info: 'Format: 1YYMMDDCCCKKK where 1=sex, YY=year, MM=month, DD=day,
+      CCC=commune, KKK=order, checksum mod 97'
+    confidence: 0.8
+  german_id:
+    id: german_id
+    type: national_id
+    pattern: \b[0-9]{9}[A-Z]\b|\b[CFGHJKLMNPRTVWXYZ2-9]{9}\b
+    fuzzy_pattern: \b[0-9A-Z]{9,10}\b
+    validation_info: 9 digits + 1 check letter, or new format with letters/numbers
+    confidence: 0.6
+  italian_cf:
+    id: italian_cf
+    type: national_id
+    pattern: \b[A-Z]{6}[0-9]{2}[ABCDEHLMPRST][0-9]{2}[A-Z][0-9]{3}[A-Z]\b
+    fuzzy_pattern: \b[A-Z]{6}[\s\-]*[0-9]{2}[\s\-]*[ABCDEHLMPRST][\s\-]*[0-9]{2}[\s\-]*[A-Z][\s\-]*[0-9]{3}[\s\-]*[A-Z]\b
+    validation_info: '16 character alphanumeric: SURNAME(3) + NAME(3) + BIRTHYEAR(2)
+      + BIRTHMONTH(1) + BIRTHDAY+SEX(2) + BIRTHPLACE(4) + CHECK(1)'
+    confidence: 0.85
+  spanish_dni:
+    id: spanish_dni
+    type: national_id
+    pattern: \b[0-9]{8}[TRWAGMYFPDXBNJZSQVHLCKE]\b
+    fuzzy_pattern: \b[0-9]{8}[\s\-]*[TRWAGMYFPDXBNJZSQVHLCKE]\b
+    validation_info: 8 digits + 1 check letter calculated by DNI_number mod 23
+    confidence: 0.9
+  dutch_bsn:
+    id: dutch_bsn
+    type: national_id
+    pattern: \b[1-9][0-9]{7,8}\b
+    fuzzy_pattern: \b[1-9][\s\-]*[0-9]{7,8}\b
+    validation_info: '11-proof (elfproef): sum of weighted digits mod 11 == 0'
+    confidence: 0.7
+  japanese_mynumber:
+    id: japanese_mynumber
+    type: national_id
+    pattern: \b[0-9]{4}-[0-9]{4}-[0-9]{4}\b
+    fuzzy_pattern: \b[0-9]{4}[\s\-]*[0-9]{4}[\s\-]*[0-9]{4}\b
+    validation_info: 12-digit number with check digit calculation
+    confidence: 0.8
+  korean_rrn:
+    id: korean_rrn
+    type: national_id
+    pattern: \b[0-9]{6}-[1-4][0-9]{6}\b
+    fuzzy_pattern: \b[0-9]{6}[\s\-]*[1-4][0-9]{6}\b
+    validation_info: Format YYMMDD-SNNNNNN where S indicates sex and century
+    confidence: 0.85
+  indian_aadhaar:
+    id: indian_aadhaar
+    type: national_id
+    pattern: \b[2-9][0-9]{3}[\s][0-9]{4}[\s][0-9]{4}\b|\b[2-9][0-9]{11}\b
+    fuzzy_pattern: \b[2-9][0-9]{3}[\s\-]*[0-9]{4}[\s\-]*[0-9]{4}\b
+    validation_info: 12-digit number, first digit 2-9, Verhoeff algorithm checksum
+    confidence: 0.8
+  brazilian_cpf:
+    id: brazilian_cpf
+    type: national_id
+    pattern: \b[0-9]{3}\.[0-9]{3}\.[0-9]{3}-[0-9]{2}\b|\b[0-9]{11}\b
+    fuzzy_pattern: \b[0-9]{3}[\s\.\-]*[0-9]{3}[\s\.\-]*[0-9]{3}[\s\.\-]*[0-9]{2}\b
+    validation_info: 11 digits with two check digits calculated using weighted sum
+      mod 11
+    confidence: 0.8
+  ipv6_enhanced:
+    id: ipv6_enhanced
+    type: ip
+    pattern: \b(?:[0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}\b|\b::(?:[0-9a-fA-F]{1,4}:){0,6}[0-9a-fA-F]{1,4}\b|\b(?:[0-9a-fA-F]{1,4}:){1,6}::[0-9a-fA-F]{1,4}\b
+    fuzzy_pattern: \b(?:[0-9a-fA-F]{1,4}:){1,7}[0-9a-fA-F]{1,4}\b|\b::[0-9a-fA-F:]{1,}\b
+    validation_info: Supports full, compressed (::), and mixed IPv6 formats
+    confidence: 0.85
+  credit_card_expiry:
+    id: credit_card_expiry
+    type: secret
+    pattern: \b(0[1-9]|1[0-2])\/([0-9]{2}|20[2-9][0-9])\b
+    fuzzy_pattern: \b(0[1-9]|1[0-2])[\s\/\-]*([0-9]{2}|20[2-9][0-9])\b
+    validation_info: Format MM/YY or MM/YYYY, month 01-12, year validation
+    confidence: 0.6
+  aus_abn:
+    id: aus_abn
+    type: national_id
+    pattern: \b[0-9]{2}[\s][0-9]{3}[\s][0-9]{3}[\s][0-9]{3}\b|\b[0-9]{11}\b
+    fuzzy_pattern: \b[0-9]{2}[\s\-]*[0-9]{3}[\s\-]*[0-9]{3}[\s\-]*[0-9]{3}\b
+    validation_info: '11-digit number, weighted checksum: sum of (digit * weight)
+      mod 89 == 0, where weights are [10,1,3,5,7,9,11,13,15,17,19]'
+    confidence: 0.85
+  aus_acn:
+    id: aus_acn
+    type: national_id
+    pattern: \b[0-9]{3}[\s][0-9]{3}[\s][0-9]{3}\b|\b[0-9]{9}\b
+    fuzzy_pattern: \b[0-9]{3}[\s\-]*[0-9]{3}[\s\-]*[0-9]{3}\b
+    validation_info: 9-digit number, weighted checksum using modulo 10 algorithm
+    confidence: 0.9
+  aus_medicare:
+    id: aus_medicare
+    type: health_insurance
+    pattern: \b[2-6][0-9]{3}[\s][0-9]{5}[\s][0-9]\b|\b[2-6][0-9]{8}[0-9]\b
+    fuzzy_pattern: \b[2-6][0-9]{3}[\s\-]*[0-9]{5}[\s\-]*[0-9]\b
+    validation_info: '10 digits: first digit 2-6, format NNNN NNNNN N, Luhn-like checksum
+      on first 8 digits'
+    confidence: 0.9
+  aus_crn:
+    id: aus_crn
+    type: national_id
+    pattern: \b[0-9]{9}[A-Z]\b
+    fuzzy_pattern: \b[0-9]{9}[\s\-]*[A-Z]\b
+    validation_info: 9 digits followed by 1 letter check digit
+    confidence: 0.85
+  aus_passport:
+    id: aus_passport
+    type: passport
+    pattern: \b[A-Z][0-9]{7}\b|\b[0-9]{8}\b
+    fuzzy_pattern: \b[A-Z][\s\-]*[0-9]{7}\b|\b[0-9]{8}\b
+    validation_info: 'Format: 1 letter + 7 digits (new) or 8 digits (old format)'
+    confidence: 0.8
+  aus_drivers_license_nsw:
+    id: aus_drivers_license_nsw
+    type: drivers_license
+    pattern: \b[0-9]{8}\b
+    fuzzy_pattern: \b[0-9]{8}\b
+    validation_info: 8 digits, NSW format
+    confidence: 0.6
+  aus_drivers_license_vic:
+    id: aus_drivers_license_vic
+    type: drivers_license
+    pattern: \b[0-9]{7,10}\b
+    fuzzy_pattern: \b[0-9]{7,10}\b
+    validation_info: 7-10 digits, Victoria format
+    confidence: 0.6
+  aus_drivers_license_qld:
+    id: aus_drivers_license_qld
+    type: drivers_license
+    pattern: \b[0-9]{8,9}\b
+    fuzzy_pattern: \b[0-9]{8,9}\b
+    validation_info: 8-9 digits, Queensland format
+    confidence: 0.6
+  aus_drivers_license_wa:
+    id: aus_drivers_license_wa
+    type: drivers_license
+    pattern: \b[A-Z]{1,2}[0-9]{4,7}\b
+    fuzzy_pattern: \b[A-Z]{1,2}[\s\-]*[0-9]{4,7}\b
+    validation_info: 1-2 letters followed by 4-7 digits, WA format
+    confidence: 0.7
+  aus_drivers_license_sa:
+    id: aus_drivers_license_sa
+    type: drivers_license
+    pattern: \b[A-Z][0-9]{6}\b
+    fuzzy_pattern: \b[A-Z][\s\-]*[0-9]{6}\b
+    validation_info: 1 letter + 6 digits, SA format
+    confidence: 0.7
+  aus_drivers_license_tas:
+    id: aus_drivers_license_tas
+    type: drivers_license
+    pattern: \b[0-9]{8}\b
+    fuzzy_pattern: \b[0-9]{8}\b
+    validation_info: 8 digits, Tasmania format
+    confidence: 0.6
+  aus_drivers_license_act:
+    id: aus_drivers_license_act
+    type: drivers_license
+    pattern: \b[0-9]{8}\b
+    fuzzy_pattern: \b[0-9]{8}\b
+    validation_info: 8 digits, ACT format
+    confidence: 0.6
+  aus_drivers_license_nt:
+    id: aus_drivers_license_nt
+    type: drivers_license
+    pattern: \b[0-9]{8}\b
+    fuzzy_pattern: \b[0-9]{8}\b
+    validation_info: 8 digits, NT format
+    confidence: 0.6
+  aus_bank_account:
+    id: aus_bank_account
+    type: bank_account
+    pattern: \b[0-9]{3}-[0-9]{3}[\s][0-9]{4,10}\b|\b[0-9]{6}[\s][0-9]{4,10}\b
+    fuzzy_pattern: \b[0-9]{3}[\s\-]*[0-9]{3}[\s\-]*[0-9]{4,10}\b
+    validation_info: 'BSB: 6 digits (NNN-NNN format), Account: 4-10 digits'
+    confidence: 0.7
+  aus_phone_mobile:
+    id: aus_phone_mobile
+    type: phone
+    pattern: \b(\+61[\s]?)?04[0-9]{2}[\s]?[0-9]{3}[\s]?[0-9]{3}\b
+    fuzzy_pattern: \b(\+61[\s\-]?)?04[0-9]{2}[\s\-]*[0-9]{3}[\s\-]*[0-9]{3}\b
+    validation_info: 'Format: +61 04XX XXX XXX or 04XX XXX XXX'
+    confidence: 0.8
+  aus_phone_landline:
+    id: aus_phone_landline
+    type: phone
+    pattern: \b(\+61[\s]?)?[0-9]{1}[\s]?[0-9]{4}[\s]?[0-9]{4}\b
+    fuzzy_pattern: \b(\+61[\s\-]?)?[0-9]{1}[\s\-]*[0-9]{4}[\s\-]*[0-9]{4}\b
+    validation_info: 'Format: +61 N NNNN NNNN or N NNNN NNNN (area codes 02,03,07,08)'
+    confidence: 0.7
+  aus_postcode:
+    id: aus_postcode
+    type: address
+    pattern: \b[0-9]{4}\b
+    fuzzy_pattern: \b[0-9]{4}\b
+    validation_info: '4 digits, ranges: 1000-2599,2619-2898,2921-2999 (NSW/ACT), 3000-3999,8000-8999
+      (VIC/TAS), 4000-4999,9000-9999 (QLD), 5000-5999 (SA), 6000-6797,6800-6999 (WA),
+      0800-0999 (NT)'
+    confidence: 0.4
+  aus_health_care_card:
+    id: aus_health_care_card
+    type: health_insurance
+    pattern: \b[0-9]{3}[\s][0-9]{3}[\s][0-9]{3}[\s][A-Z]\b
+    fuzzy_pattern: \b[0-9]{3}[\s\-]*[0-9]{3}[\s\-]*[0-9]{3}[\s\-]*[A-Z]\b
+    validation_info: 'Format: NNN NNN NNN L (3 groups of 3 digits + 1 letter)'
+    confidence: 0.8
+  aus_pension_card:
+    id: aus_pension_card
+    type: health_insurance
+    pattern: \b[0-9]{3}[\s][0-9]{3}[\s][0-9]{3}[\s][A-Z]\b
+    fuzzy_pattern: \b[0-9]{3}[\s\-]*[0-9]{3}[\s\-]*[0-9]{3}[\s\-]*[A-Z]\b
+    validation_info: 'Format: NNN NNN NNN L (3 groups of 3 digits + 1 letter)'
+    confidence: 0.8
+  aus_student_id:
+    id: aus_student_id
+    type: employee_id
+    pattern: \b[0-9]{10}\b
+    fuzzy_pattern: \b[0-9]{10}\b
+    validation_info: 10 digits, contextual validation needed
+    confidence: 0.4
+  aus_unique_student_identifier:
+    id: aus_unique_student_identifier
+    type: employee_id
+    pattern: \b[A-Z0-9]{10}\b
+    fuzzy_pattern: \b[A-Z0-9]{10}\b
+    validation_info: 10 character alphanumeric code
+    confidence: 0.6
+  aus_workers_comp:
+    id: aus_workers_comp
+    type: health_insurance
+    pattern: \b[A-Z]{2,3}[0-9]{6,8}\b
+    fuzzy_pattern: \b[A-Z]{2,3}[\s\-]*[0-9]{6,8}\b
+    validation_info: State prefix + 6-8 digits, varies by state
+    confidence: 0.6
+  aus_superannuation_fund:
+    id: aus_superannuation_fund
+    type: investment_account
+    pattern: \b[A-Z]{3}[0-9]{4}\b
+    fuzzy_pattern: \b[A-Z]{3}[\s\-]*[0-9]{4}\b
+    validation_info: 'SPIN format: 3 letters + 4 digits'
+    confidence: 0.7
+  aus_individual_healthcare_identifier:
+    id: aus_individual_healthcare_identifier
+    type: health_insurance
+    pattern: \b80036[0-9]{11}\b
+    fuzzy_pattern: \b80036[\s\-]*[0-9]{11}\b
+    validation_info: 16 digits starting with 80036, Luhn algorithm checksum
+    confidence: 0.9
+  aus_healthcare_provider_identifier:
+    id: aus_healthcare_provider_identifier
+    type: health_insurance
+    pattern: \b800361[0-9]{10}\b|\b800362[0-9]{10}\b
+    fuzzy_pattern: \b80036[12][\s\-]*[0-9]{10}\b
+    validation_info: '16 digits: 800361 (HPI-I for individuals) or 800362 (HPI-O for
+      organizations) + 10 digits'
+    confidence: 0.9
+  aus_aircraft_registration:
+    id: aus_aircraft_registration
+    type: aircraft_reg_aus
+    pattern: \bVH-[A-Z]{3}\b
+    fuzzy_pattern: \bVH[\s\-]*[A-Z]{3}\b
+    validation_info: 'Format: VH- followed by 3 letters'
+    confidence: 0.9
+  aus_vessel_registration:
+    id: aus_vessel_registration
+    type: vessel_reg_aus
+    pattern: \b[A-Z]{2}[0-9]{3,4}[A-Z]?\b
+    fuzzy_pattern: \b[A-Z]{2}[\s\-]*[0-9]{3,4}[\s\-]*[A-Z]?\b
+    validation_info: State letters + 3-4 digits + optional letter
+    confidence: 0.6
+  aus_business_registration:
+    id: aus_business_registration
+    type: business_reg_aus
+    pattern: \b[0-9]{3}[\s][0-9]{3}[\s][0-9]{3}\b
+    fuzzy_pattern: \b[0-9]{3}[\s\-]*[0-9]{3}[\s\-]*[0-9]{3}\b
+    validation_info: 9 digits in NNN NNN NNN format
+    confidence: 0.7
+  employee_id:
+    id: employee_id
+    type: employee_id
+    pattern: \b(?:EMP|E|ID)[0-9]{4,8}\b|\b[0-9]{6,10}\b(?=.*employee|.*staff|.*emp)
+    fuzzy_pattern: \b(?:EMP|E|ID)[\s\-]*[0-9]{4,8}\b
+    validation_info: Contextual check near employee/staff/HR keywords
+    confidence: 0.6
+  badge_number:
+    id: badge_number
+    type: badge_number
+    pattern: \b(?:BADGE|BDG|ACCESS)[0-9]{4,8}\b|\b[0-9]{4,8}(?=.*badge|.*access)
+    fuzzy_pattern: \b(?:BADGE|BDG|ACCESS)[\s\-]*[0-9]{4,8}\b
+    validation_info: Contextual check near badge/access/security keywords
+    confidence: 0.7
+  customer_id:
+    id: customer_id
+    type: customer_id
+    pattern: \b(?:CUST|CID|C)[0-9]{4,10}\b|\b[0-9]{6,12}(?=.*customer|.*client)
+    fuzzy_pattern: \b(?:CUST|CID|C)[\s\-]*[0-9]{4,10}\b
+    validation_info: Contextual check near customer/client/CRM keywords
+    confidence: 0.6
+  case_number:
+    id: case_number
+    type: case_number
+    pattern: \b(?:CASE|INC|REQ|TASK|CHG)[0-9]{7,10}\b|\b[0-9]{7,10}(?=.*case|.*ticket|.*incident)
+    fuzzy_pattern: \b(?:CASE|INC|REQ|TASK|CHG)[\s\-]*[0-9]{7,10}\b
+    validation_info: ServiceNow/Salesforce case formats, contextual validation
+    confidence: 0.8
+  work_order:
+    id: work_order
+    type: work_order
+    pattern: \b(?:WO|WOR|PRJ|PROJ)[0-9]{4,8}\b
+    fuzzy_pattern: \b(?:WO|WOR|PRJ|PROJ)[\s\-]*[0-9]{4,8}\b
+    validation_info: Work order formats in enterprise systems
+    confidence: 0.7
+  purchase_order:
+    id: purchase_order
+    type: purchase_order
+    pattern: \b(?:PO|P\.O\.|PURCHASE)[0-9]{4,10}\b
+    fuzzy_pattern: \b(?:PO|P\.O\.|PURCHASE)[\s\-]*[0-9]{4,10}\b
+    validation_info: Purchase order number formats
+    confidence: 0.8
+  invoice_number:
+    id: invoice_number
+    type: invoice_number
+    pattern: \b(?:INV|INVOICE)[0-9]{4,10}\b|\b[0-9]{4,10}(?=.*invoice)
+    fuzzy_pattern: \b(?:INV|INVOICE)[\s\-]*[0-9]{4,10}\b
+    validation_info: Invoice number formats
+    confidence: 0.7
+  contract_number:
+    id: contract_number
+    type: contract_number
+    pattern: \b(?:CON|CONT|AGR|CONTRACT)[0-9A-Z]{4,12}\b
+    fuzzy_pattern: \b(?:CON|CONT|AGR|CONTRACT)[\s\-]*[0-9A-Z]{4,12}\b
+    validation_info: Contract identifier formats
+    confidence: 0.7
+  salary_amount:
+    id: salary_amount
+    type: salary
+    pattern: \$[0-9]{1,3}(?:,[0-9]{3})*(?:\.[0-9]{2})?\b|\b[0-9]{4,7}\.?[0-9]{0,2}(?=.*salary|.*wage|.*compensation)
+    fuzzy_pattern: \$[\s]*[0-9]{1,3}(?:,?[0-9]{3})*(?:\.?[0-9]{2})?\b
+    validation_info: Salary amounts in various currency formats
+    confidence: 0.6
+  performance_rating:
+    id: performance_rating
+    type: performance_rating
+    pattern: \b[1-5]\.?[0-9]?(?=/5|/10|\s?(?:out of|of)\s?[5-10])\b|\b(?:excellent|outstanding|meets|exceeds|below)\s?(?:expectations?)?\b
+    fuzzy_pattern: \b[1-5]\.?[0-9]?(?:/[5-10])\b
+    validation_info: Performance ratings and evaluation scores
+    confidence: 0.5
+  department_code:
+    id: department_code
+    type: department_code
+    pattern: \b(?:DEPT|DIV|ORG)[0-9A-Z]{2,6}\b|\b[A-Z]{2,4}[0-9]{2,4}\b(?=.*department|.*division)
+    fuzzy_pattern: \b(?:DEPT|DIV|ORG)[\s\-]*[0-9A-Z]{2,6}\b
+    validation_info: Department organizational codes
+    confidence: 0.6
+  cost_center:
+    id: cost_center
+    type: cost_center
+    pattern: \b(?:CC|COST)[0-9]{4,8}\b|\b[0-9]{4,8}(?=.*cost.*center)
+    fuzzy_pattern: \b(?:CC|COST)[\s\-]*[0-9]{4,8}\b
+    validation_info: Financial cost center identifiers
+    confidence: 0.7
+  asset_tag:
+    id: asset_tag
+    type: asset_tag
+    pattern: \b(?:ASSET|TAG|AT)[0-9]{4,8}\b|\b[A-Z]{2,4}[0-9]{4,8}\b(?=.*asset|.*equipment)
+    fuzzy_pattern: \b(?:ASSET|TAG|AT)[\s\-]*[0-9]{4,8}\b
+    validation_info: IT asset tracking numbers
+    confidence: 0.7
+  license_key:
+    id: license_key
+    type: license_key
+    pattern: \b[A-Z0-9]{4,5}-[A-Z0-9]{4,5}-[A-Z0-9]{4,5}-[A-Z0-9]{4,5}(?:-[A-Z0-9]{4,5})?\b
+    fuzzy_pattern: \b[A-Z0-9]{4,5}[\s\-]*[A-Z0-9]{4,5}[\s\-]*[A-Z0-9]{4,5}[\s\-]*[A-Z0-9]{4,5}(?:[\s\-]*[A-Z0-9]{4,5})?\b
+    validation_info: Software license key patterns (Microsoft, Adobe, etc.)
+    confidence: 0.8
+  uuid:
+    id: uuid
+    type: uuid
+    pattern: \b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b
+    fuzzy_pattern: \b[0-9a-fA-F]{8}[\s\-]*[0-9a-fA-F]{4}[\s\-]*[0-9a-fA-F]{4}[\s\-]*[0-9a-fA-F]{4}[\s\-]*[0-9a-fA-F]{12}\b
+    validation_info: Standard UUID format (version 1-5)
+    confidence: 0.9
+  session_token:
+    id: session_token
+    type: session_token
+    pattern: \b[A-Za-z0-9+/]{32,}={0,2}\b|\b[A-Za-z0-9_-]{32,}\b
+    fuzzy_pattern: \b[A-Za-z0-9+/_-]{32,}={0,2}\b
+    validation_info: Base64 encoded session tokens, contextual check near session/cookie
+      keywords
+    confidence: 0.4
+  internal_ip:
+    id: internal_ip
+    type: internal_ip
+    pattern: \b(?:10\.|172\.(?:1[6-9]|2[0-9]|3[01])\.|192\.168\.)[0-9]{1,3}\.[0-9]{1,3}\b
+    fuzzy_pattern: \b(?:10\.|172\.(?:1[6-9]|2[0-9]|3[01])\.|192\.168\.)[0-9]{1,3}\.[0-9]{1,3}\b
+    validation_info: RFC 1918 private IP address ranges
+    confidence: 0.8
+  hostname_server:
+    id: hostname_server
+    type: hostname
+    pattern: \b(?:srv|server|host|db|web|app|api)[0-9A-Za-z\-]{2,20}(?:\.(?:local|int|corp|internal))?\b
+    fuzzy_pattern: \b(?:srv|server|host|db|web|app|api)[0-9A-Za-z\-]{2,20}(?:\.(?:local|int|corp|internal))?\b
+    validation_info: Internal server/hostname patterns
+    confidence: 0.6
+  database_name:
+    id: database_name
+    type: database_name
+    pattern: \b(?:db|database|schema)_[a-zA-Z0-9_]{2,30}\b|\b[a-zA-Z0-9_]{2,30}_(?:db|prod|dev|test)\b
+    fuzzy_pattern: \b(?:db|database|schema)[\s_][a-zA-Z0-9_]{2,30}\b
+    validation_info: Database/schema naming patterns
+    confidence: 0.6
+  api_endpoint:
+    id: api_endpoint
+    type: api_endpoint
+    pattern: \bhttps?://(?:api|internal|private)\.[a-zA-Z0-9\-\.]+(?:/[a-zA-Z0-9\-_/]*)?
+    fuzzy_pattern: \bhttps?://(?:api|internal|private)\.[a-zA-Z0-9\-\.]+(?:/[a-zA-Z0-9\-_/]*)?
+    validation_info: Internal API endpoint URLs
+    confidence: 0.7
+  webhook_url:
+    id: webhook_url
+    type: webhook_url
+    pattern: \bhttps?://[a-zA-Z0-9\-\.]+/webhooks?/[a-zA-Z0-9\-_]{20,}
+    fuzzy_pattern: \bhttps?://[a-zA-Z0-9\-\.]+/webhooks?/[a-zA-Z0-9\-_]{20,}
+    validation_info: Webhook URLs containing tokens/secrets
+    confidence: 0.8
+  mfa_code:
+    id: mfa_code
+    type: mfa_code
+    pattern: \b[0-9]{6}\b(?=.*(?:mfa|2fa|auth|code|token))
+    fuzzy_pattern: \b[0-9]{6}\b
+    validation_info: 6-digit MFA codes, requires contextual validation
+    confidence: 0.5
+  backup_code:
+    id: backup_code
+    type: backup_code
+    pattern: \b[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}\b|\b[a-z0-9]{8}-[a-z0-9]{8}\b
+    fuzzy_pattern: \b[A-Za-z0-9]{4}[\s\-]*[A-Za-z0-9]{4}[\s\-]*[A-Za-z0-9]{4,8}\b
+    validation_info: Backup recovery codes for 2FA systems
+    confidence: 0.7
+  emergency_contact:
+    id: emergency_contact
+    type: emergency_contact
+    pattern: (?i)\b(?:emergency|emerg\.?\s*contact|in case of emergency|ice).*?[\:\-\s]*(?:\+?1?[\s\-\.]?)?\(?[2-9][0-8][0-9]\)?[\s\-\.]?[2-9][0-9]{2}[\s\-\.]?[0-9]{4}\b
+    fuzzy_pattern: (?i)\b(?:emergency|emerg\.?\s*contact).*?[\:\-\s]*(?:\+?1?[\s\-\.]?)?\(?[2-9][0-8][0-9]\)?[\s\-\.]?[2-9][0-9]{2}[\s\-\.]?[0-9]{4}\b
+    validation_info: Emergency contact numbers in HR systems
+    confidence: 0.8
+  insurance_policy:
+    id: insurance_policy
+    type: insurance_policy
+    pattern: \b[A-Z]{2,4}[0-9]{6,12}\b|\b[0-9]{8,12}(?=.*policy|.*insurance)
+    fuzzy_pattern: \b[A-Z]{2,4}[\s\-]*[0-9]{6,12}\b
+    validation_info: Insurance policy number formats
+    confidence: 0.7
+  clearance_level:
+    id: clearance_level
+    type: security_clearance
+    pattern: \b(?:TOP SECRET|SECRET|CONFIDENTIAL|PUBLIC TRUST|TS/SCI|Q|L)\b(?:\s*(?:/|\\)\s*(?:SCI|SAP|NOFORN))?\b
+    fuzzy_pattern: \b(?:TOP[\s]*SECRET|SECRET|CONFIDENTIAL|PUBLIC[\s]*TRUST|TS/SCI|Q|L)\b
+    validation_info: Government security clearance levels
+    confidence: 0.9
+  certification_number:
+    id: certification_number
+    type: certification_number
+    pattern: \b[A-Z]{2,6}[0-9]{4,10}\b(?=.*cert|.*certification|.*license)
+    fuzzy_pattern: \b[A-Z]{2,6}[\s\-]*[0-9]{4,10}\b
+    validation_info: Professional certification/license numbers
+    confidence: 0.6
+  vendor_id:
+    id: vendor_id
+    type: vendor_id
+    pattern: \b(?:VEN|VEND|SUP|SUPPLIER)[0-9]{4,8}\b
+    fuzzy_pattern: \b(?:VEN|VEND|SUP|SUPPLIER)[\s\-]*[0-9]{4,8}\b
+    validation_info: Vendor/supplier identification numbers
+    confidence: 0.8
+  project_code:
+    id: project_code
+    type: project_code
+    pattern: \b[A-Z]{2,4}-[0-9]{2,4}-[0-9]{2,4}\b|\b(?:PROJ|PRJ)[A-Z0-9]{4,8}\b
+    fuzzy_pattern: \b[A-Z]{2,4}[\s\-]*[0-9]{2,4}[\s\-]*[0-9]{2,4}\b
+    validation_info: Project tracking codes in enterprise systems
+    confidence: 0.7
+  biometric_template:
+    id: biometric_template
+    type: biometric_template
+    pattern: \b[A-F0-9]{64,128}\b(?=.*(?:biometric|fingerprint|face|iris|template))
+    fuzzy_pattern: \b[A-F0-9]{64,128}\b
+    validation_info: Biometric template hashes, requires contextual validation
+    confidence: 0.8
+  docker_id:
+    id: docker_id
+    type: docker_id
+    pattern: \b[a-f0-9]{64}\b|\b[a-f0-9]{12}\b(?=.*(?:docker|container|image))
+    fuzzy_pattern: \b[a-f0-9]{12,64}\b
+    validation_info: Docker container/image identifiers
+    confidence: 0.7
+  kubernetes_secret:
+    id: kubernetes_secret
+    type: k8s_secret
+    pattern: \b[a-z0-9\-]{1,253}\b(?=.*(?:secret|k8s|kube|kubernetes))
+    fuzzy_pattern: \b[a-z0-9\-]{1,253}\b
+    validation_info: Kubernetes secret names, requires contextual validation
+    confidence: 0.6
+  cloud_resource_arn:
+    id: cloud_resource_arn
+    type: cloud_resource_id
+    pattern: \barn:aws:[a-z0-9\-]+:[a-z0-9\-]*:[0-9]*:[a-zA-Z0-9\-_/\.]+\b
+    fuzzy_pattern: \barn:aws:[a-z0-9\-]+:[a-z0-9\-]*:[0-9]*:[a-zA-Z0-9\-_/\.]+\b
+    validation_info: AWS ARN format for cloud resources
+    confidence: 0.95
+  us_passport:
+    id: us_passport
+    type: passport_us
+    pattern: \b[0-9]{9}\b|\b[A-Z][0-9]{8}\b
+    fuzzy_pattern: \b[A-Z]?[\s\-]*[0-9]{8,9}\b
+    validation_info: 9 digits (new) or 1 letter + 8 digits (old format)
+    confidence: 0.7
+  us_passport_card:
+    id: us_passport_card
+    type: passport_card_us
+    pattern: \bC[0-9]{8}\b
+    fuzzy_pattern: \bC[\s\-]*[0-9]{8}\b
+    validation_info: 'Format: C followed by 8 digits'
+    confidence: 0.9
+  uk_passport:
+    id: uk_passport
+    type: passport_uk
+    pattern: \b[0-9]{9}\b
+    fuzzy_pattern: \b[0-9]{9}\b
+    validation_info: 9 digits, UK format
+    confidence: 0.6
+  canadian_passport:
+    id: canadian_passport
+    type: passport_ca
+    pattern: \b[A-Z]{2}[0-9]{6}\b|\b[0-9]{8}\b
+    fuzzy_pattern: \b[A-Z]{2}[\s\-]*[0-9]{6}\b|\b[0-9]{8}\b
+    validation_info: 'Format: 2 letters + 6 digits (new) or 8 digits (old)'
+    confidence: 0.8
+  german_passport:
+    id: german_passport
+    type: passport_de
+    pattern: \b[C-F][0-9]{8}\b|\b[0-9]{9}[A-Z]\b
+    fuzzy_pattern: \b[C-F][\s\-]*[0-9]{8}\b|\b[0-9]{9}[\s\-]*[A-Z]\b
+    validation_info: 'Format: C/D/F + 8 digits (new) or 9 digits + letter (old)'
+    confidence: 0.8
+  french_passport:
+    id: french_passport
+    type: passport_fr
+    pattern: \b[0-9]{2}[A-Z]{2}[0-9]{5}\b
+    fuzzy_pattern: \b[0-9]{2}[\s\-]*[A-Z]{2}[\s\-]*[0-9]{5}\b
+    validation_info: 'Format: 2 digits + 2 letters + 5 digits'
+    confidence: 0.9
+  italian_passport:
+    id: italian_passport
+    type: passport_it
+    pattern: \b[A-Z]{2}[0-9]{7}\b
+    fuzzy_pattern: \b[A-Z]{2}[\s\-]*[0-9]{7}\b
+    validation_info: 'Format: 2 letters + 7 digits'
+    confidence: 0.8
+  spanish_passport:
+    id: spanish_passport
+    type: passport_es
+    pattern: \b[A-Z]{3}[0-9]{6}\b
+    fuzzy_pattern: \b[A-Z]{3}[\s\-]*[0-9]{6}\b
+    validation_info: 'Format: 3 letters + 6 digits'
+    confidence: 0.9
+  dutch_passport:
+    id: dutch_passport
+    type: passport_nl
+    pattern: \b[A-Z]{2}[0-9]{6}\b
+    fuzzy_pattern: \b[A-Z]{2}[\s\-]*[0-9]{6}\b
+    validation_info: 'Format: 2 letters + 6 digits'
+    confidence: 0.8
+  belgian_passport:
+    id: belgian_passport
+    type: passport_be
+    pattern: \b[A-Z]{2}[0-9]{6}\b
+    fuzzy_pattern: \b[A-Z]{2}[\s\-]*[0-9]{6}\b
+    validation_info: 'Format: 2 letters + 6 digits'
+    confidence: 0.8
+  swiss_passport:
+    id: swiss_passport
+    type: passport_ch
+    pattern: \b[A-Z][0-9]{7}\b
+    fuzzy_pattern: \b[A-Z][\s\-]*[0-9]{7}\b
+    validation_info: 'Format: 1 letter + 7 digits'
+    confidence: 0.8
+  austrian_passport:
+    id: austrian_passport
+    type: passport_at
+    pattern: \b[A-Z][0-9]{7}\b
+    fuzzy_pattern: \b[A-Z][\s\-]*[0-9]{7}\b
+    validation_info: 'Format: 1 letter + 7 digits'
+    confidence: 0.8
+  swedish_passport:
+    id: swedish_passport
+    type: passport_se
+    pattern: \b[0-9]{8}\b
+    fuzzy_pattern: \b[0-9]{8}\b
+    validation_info: 8 digits, Swedish format
+    confidence: 0.6
+  norwegian_passport:
+    id: norwegian_passport
+    type: passport_no
+    pattern: \b[A-Z][0-9]{7}\b
+    fuzzy_pattern: \b[A-Z][\s\-]*[0-9]{7}\b
+    validation_info: 'Format: 1 letter + 7 digits'
+    confidence: 0.8
+  danish_passport:
+    id: danish_passport
+    type: passport_dk
+    pattern: \b[0-9]{9}\b
+    fuzzy_pattern: \b[0-9]{9}\b
+    validation_info: 9 digits, Danish format
+    confidence: 0.6
+  finnish_passport:
+    id: finnish_passport
+    type: passport_fi
+    pattern: \b[A-Z]{2}[0-9]{7}\b
+    fuzzy_pattern: \b[A-Z]{2}[\s\-]*[0-9]{7}\b
+    validation_info: 'Format: 2 letters + 7 digits'
+    confidence: 0.8
+  japanese_passport:
+    id: japanese_passport
+    type: passport_jp
+    pattern: \b[A-Z]{2}[0-9]{7}\b
+    fuzzy_pattern: \b[A-Z]{2}[\s\-]*[0-9]{7}\b
+    validation_info: 'Format: 2 letters + 7 digits'
+    confidence: 0.8
+  south_korean_passport:
+    id: south_korean_passport
+    type: passport_kr
+    pattern: \b[A-Z][0-9]{8}\b|\b[0-9]{9}\b
+    fuzzy_pattern: \b[A-Z][\s\-]*[0-9]{8}\b|\b[0-9]{9}\b
+    validation_info: 'Format: 1 letter + 8 digits (new) or 9 digits (old)'
+    confidence: 0.8
+  chinese_passport:
+    id: chinese_passport
+    type: passport_cn
+    pattern: \b[EGP][0-9]{8}\b
+    fuzzy_pattern: \b[EGP][\s\-]*[0-9]{8}\b
+    validation_info: 'Format: E/G/P + 8 digits (E=regular, G=diplomatic, P=service)'
+    confidence: 0.9
+  indian_passport:
+    id: indian_passport
+    type: passport_in
+    pattern: \b[A-Z][0-9]{7}\b
+    fuzzy_pattern: \b[A-Z][\s\-]*[0-9]{7}\b
+    validation_info: 'Format: 1 letter + 7 digits'
+    confidence: 0.8
+  brazilian_passport:
+    id: brazilian_passport
+    type: passport_br
+    pattern: \b[A-Z]{2}[0-9]{6}\b
+    fuzzy_pattern: \b[A-Z]{2}[\s\-]*[0-9]{6}\b
+    validation_info: 'Format: 2 letters + 6 digits'
+    confidence: 0.8
+  mexican_passport:
+    id: mexican_passport
+    type: passport_mx
+    pattern: \b[0-9]{10,11}\b
+    fuzzy_pattern: \b[0-9]{10,11}\b
+    validation_info: 10-11 digits, Mexican format
+    confidence: 0.6
+  russian_passport:
+    id: russian_passport
+    type: passport_ru
+    pattern: \b[0-9]{2}[\s][0-9]{7}\b|\b[0-9]{9}\b
+    fuzzy_pattern: \b[0-9]{2}[\s\-]*[0-9]{7}\b
+    validation_info: 'Format: 2 digits + space + 7 digits (series + number)'
+    confidence: 0.8
+  south_african_passport:
+    id: south_african_passport
+    type: passport_za
+    pattern: \b[A-Z][0-9]{8}\b
+    fuzzy_pattern: \b[A-Z][\s\-]*[0-9]{8}\b
+    validation_info: 'Format: 1 letter + 8 digits'
+    confidence: 0.8
+  new_zealand_passport:
+    id: new_zealand_passport
+    type: passport_nz
+    pattern: \b[A-Z][A-Z0-9]{7}\b
+    fuzzy_pattern: \b[A-Z][\s\-]*[A-Z0-9]{7}\b
+    validation_info: 'Format: 1 letter + 7 alphanumeric characters'
+    confidence: 0.8
+  singapore_passport:
+    id: singapore_passport
+    type: passport_sg
+    pattern: \b[A-Z][0-9]{7}[A-Z]\b
+    fuzzy_pattern: \b[A-Z][\s\-]*[0-9]{7}[\s\-]*[A-Z]\b
+    validation_info: 'Format: 1 letter + 7 digits + 1 letter'
+    confidence: 0.9
+  malaysian_passport:
+    id: malaysian_passport
+    type: passport_my
+    pattern: \b[A-Z][0-9]{8}\b
+    fuzzy_pattern: \b[A-Z][\s\-]*[0-9]{8}\b
+    validation_info: 'Format: 1 letter + 8 digits'
+    confidence: 0.8
+  thai_passport:
+    id: thai_passport
+    type: passport_th
+    pattern: \b[A-Z][0-9]{7}\b
+    fuzzy_pattern: \b[A-Z][\s\-]*[0-9]{7}\b
+    validation_info: 'Format: 1 letter + 7 digits'
+    confidence: 0.8
+  philippine_passport:
+    id: philippine_passport
+    type: passport_ph
+    pattern: \b[A-Z]{2}[0-9]{7}\b|\b[0-9]{8}[A-Z]\b
+    fuzzy_pattern: \b[A-Z]{2}[\s\-]*[0-9]{7}\b|\b[0-9]{8}[\s\-]*[A-Z]\b
+    validation_info: 'Format: 2 letters + 7 digits (new) or 8 digits + letter (old)'
+    confidence: 0.8
+  israeli_passport:
+    id: israeli_passport
+    type: passport_il
+    pattern: \b[0-9]{7,9}\b
+    fuzzy_pattern: \b[0-9]{7,9}\b
+    validation_info: 7-9 digits, Israeli format
+    confidence: 0.6
+  turkish_passport:
+    id: turkish_passport
+    type: passport_tr
+    pattern: \b[A-Z][0-9]{8}\b
+    fuzzy_pattern: \b[A-Z][\s\-]*[0-9]{8}\b
+    validation_info: 'Format: 1 letter + 8 digits'
+    confidence: 0.8
+  diplomatic_passport:
+    id: diplomatic_passport
+    type: passport_diplomatic
+    pattern: \b(?:D|DIPL|DP)[A-Z0-9]{6,10}\b
+    fuzzy_pattern: \b(?:D|DIPL|DP)[\s\-]*[A-Z0-9]{6,10}\b
+    validation_info: Diplomatic passport prefix + alphanumeric
+    confidence: 0.8
+  service_passport:
+    id: service_passport
+    type: passport_service
+    pattern: \b(?:S|SER|SP|OFF)[A-Z0-9]{6,10}\b
+    fuzzy_pattern: \b(?:S|SER|SP|OFF)[\s\-]*[A-Z0-9]{6,10}\b
+    validation_info: Service/official passport prefix + alphanumeric
+    confidence: 0.8
+  emergency_travel_document:
+    id: emergency_travel_document
+    type: emergency_travel_doc
+    pattern: \b(?:ETD|ET|EMERGENCY)[A-Z0-9]{6,10}\b
+    fuzzy_pattern: \b(?:ETD|ET|EMERGENCY)[\s\-]*[A-Z0-9]{6,10}\b
+    validation_info: Emergency travel document formats
+    confidence: 0.8
+  refugee_travel_document:
+    id: refugee_travel_document
+    type: refugee_travel_doc
+    pattern: \b(?:RTD|RT|REF)[A-Z0-9]{6,10}\b
+    fuzzy_pattern: \b(?:RTD|RT|REF)[\s\-]*[A-Z0-9]{6,10}\b
+    validation_info: Refugee travel document formats
+    confidence: 0.8
+  laissez_passer:
+    id: laissez_passer
+    type: laissez_passer
+    pattern: \b(?:LP|UNO)[0-9]{6,8}\b
+    fuzzy_pattern: \b(?:LP|UNO)[\s\-]*[0-9]{6,8}\b
+    validation_info: UN Laissez-Passer document
+    confidence: 0.9
+  qr_code_url:
+    id: qr_code_url
+    type: qr_code_sensitive
+    pattern: \bhttps?://[^\s]+[?&](?:token|key|secret|auth|api|session|access)=[A-Za-z0-9+/=_-]{8,}\b
+    fuzzy_pattern: \bhttps?://[^\s]+[?&](?:token|key|secret|auth|api|session|access)=[A-Za-z0-9+/=_\-]{8,}\b
+    validation_info: QR code URLs containing authentication tokens or secrets
+    confidence: 0.8
+  qr_code_wifi:
+    id: qr_code_wifi
+    type: qr_code_wifi
+    pattern: \bWIFI:T:[^;]+;S:[^;]+;P:[^;]+;H:[^;]*;?\b
+    fuzzy_pattern: \bWIFI:T:[^;]+;S:[^;]+;P:[^;]+;H:[^;]*;?\b
+    validation_info: 'WiFi QR code format: WIFI:T:WPA;S:NetworkName;P:Password;H:hidden;'
+    confidence: 0.95
+  qr_code_contact:
+    id: qr_code_contact
+    type: qr_code_vcard
+    pattern: \bBEGIN:VCARD[\s\S]*?END:VCARD\b
+    fuzzy_pattern: \bBEGIN:VCARD[\s\S]*?END:VCARD\b
+    validation_info: vCard format in QR codes containing personal contact info
+    confidence: 0.9
+  barcode_upc:
+    id: barcode_upc
+    type: barcode_upc
+    pattern: \b[0-9]{8}\b|\b[0-9]{12,14}\b
+    fuzzy_pattern: \b[0-9]{8,14}\b
+    validation_info: UPC-A (12), UPC-E (8), EAN-13 (13), EAN-8 (8) formats, contextual
+      check needed
+    confidence: 0.4
+  barcode_code128:
+    id: barcode_code128
+    type: barcode_code128
+    pattern: \b[A-Za-z0-9]{6,20}\b(?=.*(?:barcode|tracking|scan|code))
+    fuzzy_pattern: \b[A-Za-z0-9\s\-]{6,20}\b
+    validation_info: Code 128 barcodes for internal tracking, requires contextual
+      validation
+    confidence: 0.5
+  serial_number:
+    id: serial_number
+    type: serial_number
+    pattern: \b(?:S/N|SN|SERIAL)[:\s]*[A-Z0-9]{6,20}\b|\b[A-Z0-9]{8,15}\b(?=.*serial)
+    fuzzy_pattern: \b(?:S/N|SN|SERIAL)[:\s]*[A-Z0-9\-]{6,20}\b
+    validation_info: Serial number formats for devices, equipment, products
+    confidence: 0.7
+  part_number:
+    id: part_number
+    type: part_number
+    pattern: \b(?:P/N|PN|PART|MODEL)[:\s]*[A-Z0-9\-]{4,20}\b
+    fuzzy_pattern: \b(?:P/N|PN|PART|MODEL)[:\s]*[A-Z0-9\-\s]{4,20}\b
+    validation_info: Part numbers and model identifiers
+    confidence: 0.7
+  lot_batch_number:
+    id: lot_batch_number
+    type: lot_batch
+    pattern: \b(?:LOT|BATCH|L/N|B/N)[:\s]*[A-Z0-9]{4,15}\b
+    fuzzy_pattern: \b(?:LOT|BATCH|L/N|B/N)[:\s]*[A-Z0-9\-]{4,15}\b
+    validation_info: Manufacturing lot/batch tracking numbers
+    confidence: 0.8
+  calibration_certificate:
+    id: calibration_certificate
+    type: calibration_cert
+    pattern: \b(?:CAL|CALIB|CERT)[:\s]*[A-Z0-9\-]{6,15}\b
+    fuzzy_pattern: \b(?:CAL|CALIB|CERT)[:\s]*[A-Z0-9\-\s]{6,15}\b
+    validation_info: Calibration and certification numbers
+    confidence: 0.8
+  test_report_number:
+    id: test_report_number
+    type: test_report
+    pattern: \b(?:TEST|TR|RPT)[:\s]*[A-Z0-9\-]{6,15}\b|\b[A-Z0-9]{6,12}\b(?=.*(?:test|report|result))
+    fuzzy_pattern: \b(?:TEST|TR|RPT)[:\s]*[A-Z0-9\-\s]{6,15}\b
+    validation_info: Test report and result identifiers
+    confidence: 0.7
+  audit_number:
+    id: audit_number
+    type: audit_number
+    pattern: \b(?:AUD|AUDIT|CTRL)[:\s]*[A-Z0-9\-]{6,15}\b
+    fuzzy_pattern: \b(?:AUD|AUDIT|CTRL)[:\s]*[A-Z0-9\-\s]{6,15}\b
+    validation_info: Audit trail and control numbers
+    confidence: 0.8
+  document_control:
+    id: document_control
+    type: document_control
+    pattern: \b(?:DCN|DOC|CTRL|REV)[:\s]*[A-Z0-9\.\-]{4,20}\b
+    fuzzy_pattern: \b(?:DCN|DOC|CTRL|REV)[:\s]*[A-Z0-9\.\-\s]{4,20}\b
+    validation_info: Document control and revision numbers
+    confidence: 0.7
+  quality_control:
+    id: quality_control
+    type: quality_control
+    pattern: \b(?:QC|QA|QUAL)[:\s]*[A-Z0-9\-]{4,15}\b
+    fuzzy_pattern: \b(?:QC|QA|QUAL)[:\s]*[A-Z0-9\-\s]{4,15}\b
+    validation_info: Quality control and assurance numbers
+    confidence: 0.8
+  prescription_number:
+    id: prescription_number
+    type: prescription_rx
+    pattern: \b(?:RX|PRESCRIPTION)[:\s#]*[0-9]{6,12}\b|\b[0-9]{7,10}\b(?=.*(?:prescription|rx))
+    fuzzy_pattern: \b(?:RX|PRESCRIPTION)[:\s#]*[0-9\-]{6,12}\b
+    validation_info: Prescription numbers in medical reports
+    confidence: 0.8
+  medical_record:
+    id: medical_record
+    type: medical_record
+    pattern: \b(?:MRN|MR|MEDICAL RECORD)[:\s#]*[0-9A-Z]{6,12}\b
+    fuzzy_pattern: \b(?:MRN|MR|MEDICAL RECORD)[:\s#]*[0-9A-Z\-]{6,12}\b
+    validation_info: Medical record numbers
+    confidence: 0.9
+  specimen_id:
+    id: specimen_id
+    type: specimen_id
+    pattern: \b(?:SPECIMEN|SAMPLE|LAB)[:\s#]*[A-Z0-9]{6,15}\b
+    fuzzy_pattern: \b(?:SPECIMEN|SAMPLE|LAB)[:\s#]*[A-Z0-9\-]{6,15}\b
+    validation_info: Laboratory specimen and sample identifiers
+    confidence: 0.8
+  file_path_sensitive:
+    id: file_path_sensitive
+    type: file_path
+    pattern: \b[A-Z]:\\(?:Users\\[^\\]+|Documents|Desktop|Downloads)\\[^\\]*(?:password|secret|key|private|confidential|personal)[^\\]*\b
+    fuzzy_pattern: \b[A-Z]:\\.*(?:password|secret|key|private|confidential|personal).*\b
+    validation_info: File paths containing sensitive keywords
+    confidence: 0.7
+  digital_signature:
+    id: digital_signature
+    type: digital_signature
+    pattern: \b(?:SHA256|SHA1|MD5)[:\s]*[A-Fa-f0-9]{32,64}\b
+    fuzzy_pattern: \b(?:SHA256|SHA1|MD5)[:\s]*[A-Fa-f0-9\s]{32,64}\b
+    validation_info: Digital signature and hash values
+    confidence: 0.8
+  checksum_hash:
+    id: checksum_hash
+    type: checksum
+    pattern: \b[A-Fa-f0-9]{32}\b|\b[A-Fa-f0-9]{40}\b|\b[A-Fa-f0-9]{64}\b|\b[A-Fa-f0-9]{128}\b
+    fuzzy_pattern: \b[A-Fa-f0-9\s]{32,128}\b
+    validation_info: MD5 (32), SHA-1 (40), SHA-256 (64), SHA-512 (128) checksums
+    confidence: 0.6
+  revision_timestamp:
+    id: revision_timestamp
+    type: revision_info
+    pattern: \b(?:Rev|Version|V\.)[:\s]*[0-9\.]+\s+(?:20[0-9]{2}-[0-9]{2}-[0-9]{2}|[0-9]{1,2}/[0-9]{1,2}/20[0-9]{2})\b
+    fuzzy_pattern: \b(?:Rev|Version|V\.)[:\s]*[0-9\.]+\s+(?:20[0-9]{2}[\-/][0-9]{2}[\-/][0-9]{2})\b
+    validation_info: Document revisions with timestamps
+    confidence: 0.7
+  watermark_info:
+    id: watermark_info
+    type: watermark
+    pattern: \b(?:CONFIDENTIAL|DRAFT|PROPRIETARY)\s+[A-Z][a-z]+\s+[A-Z][a-z]+\s+20[0-9]{2}\b
+    fuzzy_pattern: \b(?:CONFIDENTIAL|DRAFT|PROPRIETARY)\s+[A-Za-z\s]+20[0-9]{2}\b
+    validation_info: Watermarks containing user names and dates
+    confidence: 0.7
+  track_changes_author:
+    id: track_changes_author
+    type: track_changes
+    pattern: \b(?:Inserted by|Deleted by|Modified by)\s+[A-Z][a-z]+\s+[A-Z][a-z]+\b
+    fuzzy_pattern: \b(?:Inserted by|Deleted by|Modified by)\s+[A-Za-z\s]+\b
+    validation_info: Track changes with author names
+    confidence: 0.8
+  comment_metadata:
+    id: comment_metadata
+    type: document_comment
+    pattern: \b(?:Comment by|Author:|Created by)\s+[A-Z][a-z]+\s+[A-Z][a-z]+\b
+    fuzzy_pattern: \b(?:Comment by|Author:|Created by)\s+[A-Za-z\s]+\b
+    validation_info: Document comments containing personal information
+    confidence: 0.7
+  hidden_text:
+    id: hidden_text
+    type: hidden_text
+    pattern: \x00+|\uFEFF|\u200B|\u200C|\u200D
+    fuzzy_pattern: \x00+|\uFEFF|\u200B|\u200C|\u200D
+    validation_info: Hidden characters and zero-width spaces that may contain data
+    confidence: 0.8
+  embedded_object:
+    id: embedded_object
+    type: embedded_object
+    pattern: \b(?:oleObject|embeddings|Package)\d+\.bin\b|\b[A-Za-z0-9+/]{100,}={0,2}\b
+    fuzzy_pattern: \b(?:oleObject|embeddings|Package)\d+\.bin\b
+    validation_info: Embedded objects that may contain sensitive data
+    confidence: 0.6
+  metadata_creator:
+    id: metadata_creator
+    type: metadata_creator
+    pattern: \b(?:Creator|Author|Company|Manager|LastModifiedBy)[:\s]*[A-Z][a-z]+\s+[A-Z][a-z]+\b
+    fuzzy_pattern: \b(?:Creator|Author|Company|Manager|LastModifiedBy)[:\s]*[A-Za-z\s]+\b
+    validation_info: Document metadata containing personal/company information
+    confidence: 0.7
+  coordinate_gps:
+    id: coordinate_gps
+    type: gps_coordinates
+    pattern: \b[+-]?[0-9]{1,2}\.[0-9]{4,8},?\s*[+-]?[0-9]{1,3}\.[0-9]{4,8}\b
+    fuzzy_pattern: \b[+-]?[0-9]{1,2}\.[0-9]{4,8}[\s,]*[+-]?[0-9]{1,3}\.[0-9]{4,8}\b
+    validation_info: GPS coordinates (latitude, longitude)
+    confidence: 0.8
+  exif_data:
+    id: exif_data
+    type: exif_data
+    pattern: \b(?:Camera|Device|GPS|DateTime)[:\s]*[A-Za-z0-9\s\.:,-]+\b
+    fuzzy_pattern: \b(?:Camera|Device|GPS|DateTime)[:\s]*[A-Za-z0-9\s\.:,-]+\b
+    validation_info: EXIF metadata containing device info, location, timestamps
+    confidence: 0.6
+  report_signature:
+    id: report_signature
+    type: report_signature
+    pattern: \b(?:Signed by|Approved by|Reviewed by)[:\s]*[A-Z][a-z]+\s+[A-Z][a-z]+\b
+    fuzzy_pattern: \b(?:Signed by|Approved by|Reviewed by)[:\s]*[A-Za-z\s]+\b
+    validation_info: Report signatures and approval information
+    confidence: 0.8
+  barcode_data_matrix:
+    id: barcode_data_matrix
+    type: barcode_datamatrix
+    pattern: \b[A-Za-z0-9+/]{20,}={0,2}\b(?=.*(?:datamatrix|matrix|2d))
+    fuzzy_pattern: \b[A-Za-z0-9+/\s]{20,}={0,2}\b
+    validation_info: Data Matrix 2D barcode content, base64-like encoding
+    confidence: 0.5
+  qr_payment:
+    id: qr_payment
+    type: qr_payment
+    pattern: \b(?:bitcoin:|ethereum:|paypal:|venmo:)[\w\-\.]+\b|\bupi://pay\?[^\s]+\b
+    fuzzy_pattern: \b(?:bitcoin:|ethereum:|paypal:|venmo:)[\w\-\.]+\b|\bupi://pay\?[^\s]+\b
+    validation_info: Payment QR codes for cryptocurrency and digital wallets
+    confidence: 0.9
+  military_id:
+    id: military_id
+    type: military_id
+    pattern: \b[A-Z]{2}[0-9]{8}\b|\b[0-9]{9,10}\b(?=.*(?:military|service|army|navy|air
+      force|marines))
+    fuzzy_pattern: \b[A-Z]{2}[\s\-]*[0-9]{8}\b
+    validation_info: Military service numbers and IDs
+    confidence: 0.7
+  dodid:
+    id: dodid
+    type: dodid
+    pattern: \b[0-9]{10}\b(?=.*(?:dod|cac|common access))
+    fuzzy_pattern: \b[0-9]{10}\b
+    validation_info: Department of Defense ID numbers, requires contextual validation
+    confidence: 0.6
+  court_case_number:
+    id: court_case_number
+    type: court_case
+    pattern: \b[0-9]{2,4}-[A-Z]{1,3}-[0-9]{4,8}\b|\b(?:CV|CR|CIVIL|CRIM)[0-9\-]{6,15}\b
+    fuzzy_pattern: \b[0-9]{2,4}[\s\-]*[A-Z]{1,3}[\s\-]*[0-9]{4,8}\b
+    validation_info: Court case and docket number formats
+    confidence: 0.8
+  legal_document_number:
+    id: legal_document_number
+    type: legal_document
+    pattern: \b(?:LEG|LEGAL|DOC|MOTION|BRIEF)[0-9A-Z\-]{6,15}\b
+    fuzzy_pattern: \b(?:LEG|LEGAL|DOC|MOTION|BRIEF)[\s\-]*[0-9A-Z\-]{6,15}\b
+    validation_info: Legal document tracking numbers
+    confidence: 0.7
+  patent_number:
+    id: patent_number
+    type: patent_number
+    pattern: \b(?:US|EP|WO|CN|JP)?[0-9]{6,10}[A-Z]?[0-9]?\b(?=.*patent)
+    fuzzy_pattern: \b(?:US|EP|WO|CN|JP)?[\s\-]*[0-9]{6,10}[\s\-]*[A-Z]?[\s\-]*[0-9]?\b
+    validation_info: Patent numbers with country prefixes
+    confidence: 0.8
+  trademark_number:
+    id: trademark_number
+    type: trademark_number
+    pattern: "\\b(?:TM|\xC2\xAE|\xE2\u201E\xA2)?[0-9]{6,10}\\b(?=.*(?:trademark|registration))"
+    fuzzy_pattern: "\\b(?:TM|\xC2\xAE|\xE2\u201E\xA2)?[\\s\\-]*[0-9]{6,10}\\b"
+    validation_info: Trademark registration numbers
+    confidence: 0.7
+  investment_account:
+    id: investment_account
+    type: investment_account
+    pattern: \b[0-9]{8,12}\b(?=.*(?:investment|brokerage|trading|portfolio))
+    fuzzy_pattern: \b[0-9\s\-]{8,12}\b
+    validation_info: Investment and brokerage account numbers, contextual validation
+      needed
+    confidence: 0.6
+  retirement_account:
+    id: retirement_account
+    type: retirement_account
+    pattern: \b[0-9A-Z]{8,15}\b(?=.*(?:401k|ira|retirement|pension))
+    fuzzy_pattern: \b[0-9A-Z\s\-]{8,15}\b
+    validation_info: Retirement account numbers, contextual validation needed
+    confidence: 0.6
+  loan_number:
+    id: loan_number
+    type: loan_number
+    pattern: \b(?:LOAN|LN)[0-9]{6,12}\b|\b[0-9]{8,15}\b(?=.*(?:loan|mortgage|credit))
+    fuzzy_pattern: \b(?:LOAN|LN)[\s\-]*[0-9]{6,12}\b
+    validation_info: Loan and mortgage account numbers
+    confidence: 0.7
+  credit_report_number:
+    id: credit_report_number
+    type: credit_report
+    pattern: \b(?:CR|CREDIT)[0-9]{6,12}\b|\b[0-9]{3}\b(?=.*(?:credit score|fico))
+    fuzzy_pattern: \b(?:CR|CREDIT)[\s\-]*[0-9]{6,12}\b
+    validation_info: Credit report numbers and scores
+    confidence: 0.6
+  facial_recognition_id:
+    id: facial_recognition_id
+    type: facial_recognition
+    pattern: \b(?:FACE|FR|FACIAL)[A-Z0-9]{8,20}\b|\b[A-F0-9]{32,64}\b(?=.*(?:face|facial|recognition))
+    fuzzy_pattern: \b(?:FACE|FR|FACIAL)[\s\-]*[A-Z0-9]{8,20}\b
+    validation_info: Facial recognition system identifiers
+    confidence: 0.8
+  fingerprint_id:
+    id: fingerprint_id
+    type: fingerprint_id
+    pattern: \b(?:FP|FINGER|PRINT)[A-Z0-9]{8,20}\b|\b[A-F0-9]{32,64}\b(?=.*(?:finger|print|minutiae))
+    fuzzy_pattern: \b(?:FP|FINGER|PRINT)[\s\-]*[A-Z0-9]{8,20}\b
+    validation_info: Fingerprint system identifiers
+    confidence: 0.8
+  iris_scan_id:
+    id: iris_scan_id
+    type: iris_scan
+    pattern: \b(?:IRIS|EYE)[A-Z0-9]{8,20}\b|\b[A-F0-9]{32,64}\b(?=.*(?:iris|eye|retina))
+    fuzzy_pattern: \b(?:IRIS|EYE)[\s\-]*[A-Z0-9]{8,20}\b
+    validation_info: Iris scanning system identifiers
+    confidence: 0.8
+  voice_print_id:
+    id: voice_print_id
+    type: voice_print
+    pattern: \b(?:VOICE|VP|VOCAL)[A-Z0-9]{8,20}\b|\b[A-F0-9]{32,64}\b(?=.*(?:voice|vocal|speech))
+    fuzzy_pattern: \b(?:VOICE|VP|VOCAL)[\s\-]*[A-Z0-9]{8,20}\b
+    validation_info: Voice biometric system identifiers
+    confidence: 0.8
+  dna_profile_id:
+    id: dna_profile_id
+    type: dna_profile
+    pattern: \b(?:DNA|GENETIC)[A-Z0-9]{8,20}\b|\b[ATCG]{20,}\b
+    fuzzy_pattern: \b(?:DNA|GENETIC)[\s\-]*[A-Z0-9]{8,20}\b
+    validation_info: DNA profile and genetic identifiers
+    confidence: 0.9
+  license_plate:
+    id: license_plate
+    type: license_plate
+    pattern: \b[A-Z0-9]{2,3}[\s\-]?[A-Z0-9]{2,4}\b|\b[0-9]{1,3}[A-Z]{1,3}[0-9]{1,4}\b
+    fuzzy_pattern: \b[A-Z0-9]{2,3}[\s\-]*[A-Z0-9]{2,4}\b
+    validation_info: License plate formats (varies by jurisdiction)
+    confidence: 0.6
+  international_phone:
+    id: international_phone
+    type: international_phone
+    pattern: \b\+[1-9][0-9]{6,14}\b|\b00[1-9][0-9]{6,14}\b
+    fuzzy_pattern: \b\+?[0-9]{7,15}\b|\b00[\s\-]*[1-9][\s\-]*[0-9]{6,14}\b
+    validation_info: International phone numbers with country codes
+    confidence: 0.7
+  fax_number:
+    id: fax_number
+    type: fax_number
+    pattern: \b(?:fax|f:|fx:)[\s]*(?:\+?[1-9][\s\-]?)?[\(]?[0-9]{3}[\)\s\-]?[0-9]{3}[\s\-]?[0-9]{4}\b
+    fuzzy_pattern: \b(?:fax|f:|fx:)[\s]*(?:\+?[1-9][\s\-]?)?[\(]?[0-9]{3}[\)\s\-]*[0-9]{3}[\s\-]*[0-9]{4}\b
+    validation_info: Fax numbers with various formatting
+    confidence: 0.8
+  extension_number:
+    id: extension_number
+    type: extension_number
+    pattern: \b(?:ext|extension|x)[:\.]?[\s]*[0-9]{2,6}\b
+    fuzzy_pattern: \b(?:ext|extension|x)[:\.]?[\s]*[0-9]{2,6}\b
+    validation_info: Phone extension numbers
+    confidence: 0.7
+  birth_date_sensitive:
+    id: birth_date_sensitive
+    type: birth_date
+    pattern: \b(?:dob|birth|born)[:\s]*(?:0?[1-9]|1[0-2])[\/\-](0?[1-9]|[12][0-9]|3[01])[\/\-](19|20)[0-9]{2}\b
+    fuzzy_pattern: \b(?:dob|birth|born)[:\s]*(?:0?[1-9]|1[0-2])[\s\/\-]*(0?[1-9]|[12][0-9]|3[01])[\s\/\-]*(19|20)[0-9]{2}\b
+    validation_info: Birth dates in sensitive contexts (HR, medical, etc.)
+    confidence: 0.8
+  age_sensitive:
+    id: age_sensitive
+    type: age_sensitive
+    pattern: \b(?:age|years old|y\.?o\.?)[:\s]*[0-9]{1,3}\b
+    fuzzy_pattern: \b(?:age|years old|y\.?o\.?)[:\s]*[0-9]{1,3}\b
+    validation_info: Age information in sensitive contexts
+    confidence: 0.6
+  student_grade:
+    id: student_grade
+    type: student_grade
+    pattern: \b(?:grade|gpa|score)[:\s]*[0-4]\.[0-9]{1,2}\b|\b(?:grade|gpa)[:\s]*[A-F][\+\-]?\b
+    fuzzy_pattern: \b(?:grade|gpa|score)[:\s]*[0-4]\.[0-9]{1,2}\b|\b(?:grade|gpa)[:\s]*[A-F][\+\-]?\b
+    validation_info: Student grades and GPA information
+    confidence: 0.7
+  academic_id:
+    id: academic_id
+    type: academic_id
+    pattern: \b(?:STUDENT|STU|ACADEMIC)[0-9]{6,12}\b
+    fuzzy_pattern: \b(?:STUDENT|STU|ACADEMIC)[\s\-]*[0-9]{6,12}\b
+    validation_info: Academic and student identification numbers
+    confidence: 0.8
+  transcript_number:
+    id: transcript_number
+    type: transcript_number
+    pattern: \b(?:TRANSCRIPT|TR|ACADEMIC)[A-Z0-9]{6,15}\b
+    fuzzy_pattern: \b(?:TRANSCRIPT|TR|ACADEMIC)[\s\-]*[A-Z0-9]{6,15}\b
+    validation_info: Academic transcript tracking numbers
+    confidence: 0.8
+  professional_license:
+    id: professional_license
+    type: professional_license
+    pattern: \b(?:LIC|LICENSE|CERT)[0-9A-Z]{6,15}\b|\b[A-Z]{2,4}[0-9]{4,10}[A-Z]?\b(?=.*(?:license|certification))
+    fuzzy_pattern: \b(?:LIC|LICENSE|CERT)[\s\-]*[0-9A-Z]{6,15}\b
+    validation_info: Professional licenses and certifications
+    confidence: 0.7
+  customs_declaration:
+    id: customs_declaration
+    type: customs_declaration
+    pattern: \b(?:CUSTOMS|DECL|IMPORT|EXPORT)[A-Z0-9]{6,15}\b
+    fuzzy_pattern: \b(?:CUSTOMS|DECL|IMPORT|EXPORT)[\s\-]*[A-Z0-9]{6,15}\b
+    validation_info: Customs and trade declaration numbers
+    confidence: 0.8
+  container_number:
+    id: container_number
+    type: container_number
+    pattern: \b[A-Z]{4}[0-9]{7}\b|\b[A-Z]{3}[UJZ][0-9]{6}[0-9]\b
+    fuzzy_pattern: \b[A-Z]{4}[\s\-]*[0-9]{7}\b|\b[A-Z]{3}[\s\-]*[UJZ][\s\-]*[0-9]{6}[\s\-]*[0-9]\b
+    validation_info: ISO 6346 shipping container numbers
+    confidence: 0.9
+  hazmat_number:
+    id: hazmat_number
+    type: hazmat_number
+    pattern: \b(?:UN|NA)[0-9]{4}\b|\b[0-9]{4}\b(?=.*(?:hazmat|dangerous|chemical))
+    fuzzy_pattern: \b(?:UN|NA)[\s\-]*[0-9]{4}\b
+    validation_info: UN/NA hazardous materials identification numbers
+    confidence: 0.8
+  environmental_permit:
+    id: environmental_permit
+    type: environmental_permit
+    pattern: \b(?:EPA|ENV|PERMIT)[A-Z0-9\-]{6,15}\b
+    fuzzy_pattern: \b(?:EPA|ENV|PERMIT)[\s\-]*[A-Z0-9\-]{6,15}\b
+    validation_info: Environmental permits and regulatory numbers
+    confidence: 0.8
+  security_badge_rfid:
+    id: security_badge_rfid
+    type: security_badge_rfid
+    pattern: \b[A-F0-9]{8,16}\b(?=.*(?:rfid|badge|proximity|hid))
+    fuzzy_pattern: \b[A-F0-9\s]{8,16}\b
+    validation_info: RFID security badge hex IDs, contextual validation needed
+    confidence: 0.7
+  building_access_code:
+    id: building_access_code
+    type: building_access
+    pattern: \b[0-9]{4,8}\b(?=.*(?:access|door|building|entry|keypad))
+    fuzzy_pattern: \b[0-9]{4,8}\b
+    validation_info: Building access codes, requires contextual validation
+    confidence: 0.5
+  emergency_code:
+    id: emergency_code
+    type: emergency_code
+    pattern: \b(?:EMERGENCY|EMR|CODE)[A-Z0-9]{3,8}\b|\b(?:CODE\s)?(?:RED|BLUE|SILVER|AMBER)[A-Z0-9]?\b
+    fuzzy_pattern: \b(?:EMERGENCY|EMR|CODE)[\s\-]*[A-Z0-9]{3,8}\b
+    validation_info: Emergency response and alert codes
+    confidence: 0.8
+  cidr_notation:
+    id: cidr_notation
+    type: network_cidr
+    pattern: \b(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\/(?:[0-9]|[12][0-9]|3[0-2])\b
+    fuzzy_pattern: \b(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)[\s]*\/[\s]*(?:[0-9]|[12][0-9]|3[0-2])\b
+    validation_info: CIDR notation with valid subnet masks (/0 to /32)
+    confidence: 0.9
+  subnet_mask:
+    id: subnet_mask
+    type: subnet_mask
+    pattern: \b(?:255\.255\.(?:255|254|252|248|240|224|192|128|0)\.(?:255|254|252|248|240|224|192|128|0)|255\.(?:255|254|252|248|240|224|192|128|0)\.0\.0|(?:255|254|252|248|240|224|192|128)\.0\.0\.0)\b
+    fuzzy_pattern: \b255\.(?:255|254|252|248|240|224|192|128|0)\.(?:255|254|252|248|240|224|192|128|0)\.(?:255|254|252|248|240|224|192|128|0)\b
+    validation_info: Valid subnet mask formats
+    confidence: 0.9
+  network_interface:
+    id: network_interface
+    type: network_interface
+    pattern: \b(?:eth|en|wlan|wifi|lo|bond|vlan|tun|tap|br|docker|veth)[0-9a-z]*\b
+    fuzzy_pattern: \b(?:eth|en|wlan|wifi|lo|bond|vlan|tun|tap|br|docker|veth)[\s\-]*[0-9a-z]*\b
+    validation_info: Network interface naming conventions (eth0, en0, wlan0, etc.)
+    confidence: 0.8
+  vlan_id:
+    id: vlan_id
+    type: vlan_id
+    pattern: \b(?:vlan|vid)[:\s]*[0-9]{1,4}\b|\b[0-9]{1,4}\b(?=.*vlan)
+    fuzzy_pattern: \b(?:vlan|vid)[:\s]*[0-9]{1,4}\b
+    validation_info: VLAN IDs (1-4094), contextual validation needed
+    confidence: 0.7
+  port_range:
+    id: port_range
+    type: port_range
+    pattern: \b[0-9]{1,5}-[0-9]{1,5}\b(?=.*(?:port|tcp|udp))
+    fuzzy_pattern: \b[0-9]{1,5}[\s\-]*[0-9]{1,5}\b
+    validation_info: Port ranges (1-65535), requires contextual validation
+    confidence: 0.6
+  port_number:
+    id: port_number
+    type: port_number
+    pattern: \b(?:port|tcp|udp)[:\s]*(?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3})\b
+    fuzzy_pattern: \b(?:port|tcp|udp)[:\s]*[0-9]{1,5}\b
+    validation_info: Valid port numbers (1-65535)
+    confidence: 0.8
+  snmp_community:
+    id: snmp_community
+    type: snmp_community
+    pattern: \b(?:public|private|community|snmp)[:\s]*[a-zA-Z0-9]{4,32}\b
+    fuzzy_pattern: \b(?:public|private|community|snmp)[:\s]*[a-zA-Z0-9]{4,32}\b
+    validation_info: SNMP community strings
+    confidence: 0.8
+  wireless_ssid:
+    id: wireless_ssid
+    type: wireless_ssid
+    pattern: \b(?:ssid|network)[:\s]*[A-Za-z0-9\-_]{1,32}\b
+    fuzzy_pattern: \b(?:ssid|network)[:\s]*[A-Za-z0-9\-_\s]{1,32}\b
+    validation_info: Wireless SSID names (up to 32 characters)
+    confidence: 0.7
+  wireless_key:
+    id: wireless_key
+    type: wireless_key
+    pattern: \b(?:wep|wpa|psk|passphrase|key)[:\s]*[A-Fa-f0-9]{10,64}\b|\b(?:wep|wpa|psk|passphrase)[:\s]*[A-Za-z0-9!@#$%^&*]{8,63}\b
+    fuzzy_pattern: \b(?:wep|wpa|psk|passphrase|key)[:\s]*[A-Fa-f0-9\s]{10,64}\b
+    validation_info: WEP (10/26 hex chars) or WPA/WPA2 (8-63 chars) keys
+    confidence: 0.9
+  network_device_serial:
+    id: network_device_serial
+    type: network_device_serial
+    pattern: \b(?:switch|router|ap|firewall)[:\s]*[A-Z0-9]{8,20}\b
+    fuzzy_pattern: \b(?:switch|router|ap|firewall)[:\s]*[A-Z0-9\-]{8,20}\b
+    validation_info: Network device serial numbers
+    confidence: 0.8
+  bgp_as_number:
+    id: bgp_as_number
+    type: bgp_as
+    pattern: \b(?:AS|ASN)[:\s]*(?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3})\b
+    fuzzy_pattern: \b(?:AS|ASN)[:\s]*[0-9]{1,5}\b
+    validation_info: BGP AS numbers (1-65535)
+    confidence: 0.9
+  ssl_certificate_serial:
+    id: ssl_certificate_serial
+    type: ssl_cert_serial
+    pattern: \b(?:serial|cert)[:\s]*[A-Fa-f0-9]{16,40}\b
+    fuzzy_pattern: \b(?:serial|cert)[:\s]*[A-Fa-f0-9\s]{16,40}\b
+    validation_info: SSL certificate serial numbers
+    confidence: 0.8
+  network_topology_ip:
+    id: network_topology_ip
+    type: network_topology
+    pattern: \b(?:gateway|router|switch)[:\s]*(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\b
+    fuzzy_pattern: \b(?:gateway|router|switch)[:\s]*(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\b
+    validation_info: Network topology device IP assignments
+    confidence: 0.8
+  dns_record:
+    id: dns_record
+    type: dns_record
+    pattern: \b(?:[a-zA-Z0-9\-]+\.)+[a-zA-Z]{2,}\s+(?:IN\s+)?(?:A|AAAA|CNAME|MX|NS|PTR|SOA|SRV|TXT)\s+[^\s]+\b
+    fuzzy_pattern: \b(?:[a-zA-Z0-9\-]+\.)+[a-zA-Z]{2,}\s+(?:IN\s+)?(?:A|AAAA|CNAME|MX|NS|PTR|SOA|SRV|TXT)\s+[^\s]+\b
+    validation_info: DNS record entries with record types
+    confidence: 0.8
+  vpn_config:
+    id: vpn_config
+    type: vpn_config
+    pattern: \b(?:vpn|tunnel|ipsec)[:\s]*[A-Za-z0-9\-\.]{8,50}\b
+    fuzzy_pattern: \b(?:vpn|tunnel|ipsec)[:\s]*[A-Za-z0-9\-\.\s]{8,50}\b
+    validation_info: VPN configuration identifiers
+    confidence: 0.7
+  load_balancer_config:
+    id: load_balancer_config
+    type: load_balancer
+    pattern: \b(?:lb|loadbalancer|pool)[:\s]*[A-Za-z0-9\-]{8,30}\b
+    fuzzy_pattern: \b(?:lb|loadbalancer|pool)[:\s]*[A-Za-z0-9\-\s]{8,30}\b
+    validation_info: Load balancer pool and configuration names
+    confidence: 0.7
+  firewall_rule_id:
+    id: firewall_rule_id
+    type: firewall_rule
+    pattern: \b(?:rule|fw|firewall)[:\s]*[0-9A-Z\-]{6,20}\b
+    fuzzy_pattern: \b(?:rule|fw|firewall)[:\s]*[0-9A-Z\-\s]{6,20}\b
+    validation_info: Firewall rule identifiers
+    confidence: 0.7
+  network_monitoring_oid:
+    id: network_monitoring_oid
+    type: network_monitoring_oid
+    pattern: \b(?:1\.3\.6\.1\.[0-9\.]+|iso\.[0-9\.]+)\b
+    fuzzy_pattern: \b(?:1\.3\.6\.1\.[0-9\.]+|iso\.[0-9\.]+)\b
+    validation_info: SNMP OID format
+    confidence: 0.9
+  network_acl_entry:
+    id: network_acl_entry
+    type: network_acl
+    pattern: \b(?:permit|deny)\s+(?:tcp|udp|icmp|ip)\s+(?:any|host\s+[0-9\.]+|[0-9\./]+)\b
+    fuzzy_pattern: \b(?:permit|deny)\s+(?:tcp|udp|icmp|ip)\s+(?:any|host\s+[0-9\.]+|[0-9\./\s]+)\b
+    validation_info: Network access control list entries
+    confidence: 0.8
+  bandwidth_allocation:
+    id: bandwidth_allocation
+    type: bandwidth_allocation
+    pattern: \b[0-9]+(?:kbps|mbps|gbps|K|M|G)\b
+    fuzzy_pattern: \b[0-9]+[\s]*(?:kbps|mbps|gbps|K|M|G)\b
+    validation_info: Bandwidth specifications in various units
+    confidence: 0.7
+  network_latency:
+    id: network_latency
+    type: network_latency
+    pattern: "\\b[0-9]+(?:\\.[0-9]+)?(?:ms|\xCE\xBCs|ns)\\b"
+    fuzzy_pattern: "\\b[0-9]+(?:\\.[0-9]+)?[\\s]*(?:ms|\xCE\xBCs|ns)\\b"
+    validation_info: Network latency measurements
+    confidence: 0.8
+  mtu_size:
+    id: mtu_size
+    type: mtu_size
+    pattern: \b(?:mtu)[:\s]*[0-9]{3,5}\b
+    fuzzy_pattern: \b(?:mtu)[:\s]*[0-9]{3,5}\b
+    validation_info: MTU size (typically 576-9000 bytes)
+    confidence: 0.8
+  network_queue_id:
+    id: network_queue_id
+    type: network_queue
+    pattern: \b(?:queue|class|tc)[:\s]*[0-9A-Z]{2,8}\b
+    fuzzy_pattern: \b(?:queue|class|tc)[:\s]*[0-9A-Z\-]{2,8}\b
+    validation_info: Network queue and traffic class identifiers
+    confidence: 0.7
+  stp_bridge_id:
+    id: stp_bridge_id
+    type: stp_bridge_id
+    pattern: \b(?:bridge|stp)[:\s]*[A-Fa-f0-9]{4}\.[A-Fa-f0-9]{4}\.[A-Fa-f0-9]{4}\b
+    fuzzy_pattern: \b(?:bridge|stp)[:\s]*[A-Fa-f0-9]{4}[\.\s]*[A-Fa-f0-9]{4}[\.\s]*[A-Fa-f0-9]{4}\b
+    validation_info: STP bridge ID format
+    confidence: 0.9
+  network_segment_id:
+    id: network_segment_id
+    type: network_segment
+    pattern: \b(?:segment|zone|network)[:\s]*[A-Z0-9\-]{4,20}\b
+    fuzzy_pattern: \b(?:segment|zone|network)[:\s]*[A-Z0-9\-\s]{4,20}\b
+    validation_info: Network segmentation identifiers
+    confidence: 0.6
+  network_flow_id:
+    id: network_flow_id
+    type: network_flow
+    pattern: \b(?:flow|netflow|sflow)[:\s]*[A-Fa-f0-9]{8,32}\b
+    fuzzy_pattern: \b(?:flow|netflow|sflow)[:\s]*[A-Fa-f0-9\s]{8,32}\b
+    validation_info: Network flow monitoring identifiers
+    confidence: 0.8
+  network_policy_id:
+    id: network_policy_id
+    type: network_policy
+    pattern: \b(?:policy|pol|np)[:\s]*[A-Z0-9\-]{6,20}\b
+    fuzzy_pattern: \b(?:policy|pol|np)[:\s]*[A-Z0-9\-\s]{6,20}\b
+    validation_info: Network policy identifiers
+    confidence: 0.7
+  trunk_port_config:
+    id: trunk_port_config
+    type: trunk_port
+    pattern: \b(?:trunk|trunking)[:\s]*[0-9,\-]+\b
+    fuzzy_pattern: \b(?:trunk|trunking)[:\s]*[0-9,\-\s]+\b
+    validation_info: Trunk port VLAN configurations
+    confidence: 0.8
+  aws_rds_identifier:
+    id: aws_rds_identifier
+    type: aws_rds_id
+    pattern: \b[a-z0-9\-]{1,63}\.(?:[a-z0-9\-]+\.)?rds\.amazonaws\.com\b
+    fuzzy_pattern: \b[a-z0-9\-]{1,63}\.(?:[a-z0-9\-]+\.)?rds\.amazonaws\.com\b
+    validation_info: AWS RDS endpoint format
+    confidence: 0.95
+  aws_rds_resource_id:
+    id: aws_rds_resource_id
+    type: aws_rds_resource
+    pattern: \bdb-[A-Z0-9]{26}\b|\bdbi-[a-f0-9]{17}\b
+    fuzzy_pattern: \bdb[i]?[\s\-]*[A-Za-z0-9]{17,26}\b
+    validation_info: AWS RDS resource identifiers
+    confidence: 0.9
+  azure_sql_server:
+    id: azure_sql_server
+    type: azure_sql
+    pattern: \b[a-z0-9\-]{1,63}\.database\.windows\.net\b
+    fuzzy_pattern: \b[a-z0-9\-]{1,63}\.database\.windows\.net\b
+    validation_info: Azure SQL Database endpoint
+    confidence: 0.95
+  gcp_cloud_sql:
+    id: gcp_cloud_sql
+    type: gcp_cloud_sql
+    pattern: \b[a-z0-9\-]{6,30}:[a-z0-9\-]{1,30}:[a-z0-9\-]{1,30}\b
+    fuzzy_pattern: \b[a-z0-9\-]{6,30}[\s:]*[a-z0-9\-]{1,30}[\s:]*[a-z0-9\-]{1,30}\b
+    validation_info: GCP Cloud SQL connection name format (project:region:instance)
+    confidence: 0.9
+  mongodb_atlas:
+    id: mongodb_atlas
+    type: mongodb_atlas
+    pattern: \bmongodb\+srv://[^:\s]+:[^@\s]+@[a-z0-9\-]+\.mongodb\.net\b
+    fuzzy_pattern: \bmongodb\+srv://[^:\s]+:[^@\s]+@[a-z0-9\-]+\.mongodb\.net\b
+    validation_info: MongoDB Atlas connection string format
+    confidence: 0.95
+  planetscale_url:
+    id: planetscale_url
+    type: planetscale
+    pattern: \bmysql://[^:\s]+:[^@\s]+@[a-z0-9\-]+\.connect\.psdb\.cloud\b
+    fuzzy_pattern: \bmysql://[^:\s]+:[^@\s]+@[a-z0-9\-]+\.connect\.psdb\.cloud\b
+    validation_info: PlanetScale connection string format
+    confidence: 0.95
+  supabase_url:
+    id: supabase_url
+    type: supabase
+    pattern: \bpostgresql://[^:\s]+:[^@\s]+@[a-z0-9\-]+\.supabase\.co\b
+    fuzzy_pattern: \bpostgresql://[^:\s]+:[^@\s]+@[a-z0-9\-]+\.supabase\.co\b
+    validation_info: Supabase PostgreSQL connection string
+    confidence: 0.95
+  supabase_anon_key:
+    id: supabase_anon_key
+    type: supabase_anon_key
+    pattern: \beyJ[A-Za-z0-9_-]{40,200}\.[A-Za-z0-9_-]{20,100}\.[A-Za-z0-9_-]{20,100}\b
+    fuzzy_pattern: \beyJ[A-Za-z0-9_\-]{40,200}\.[A-Za-z0-9_\-]{20,100}\.[A-Za-z0-9_\-]{20,100}\b
+    validation_info: Supabase JWT tokens (anon/service role keys)
+    confidence: 0.9
+  redis_cloud_url:
+    id: redis_cloud_url
+    type: redis_cloud
+    pattern: \bredis://[^:\s]+:[^@\s]+@[a-z0-9\-]+\.redis\.cache\.windows\.net\b|\bredis://[^:\s]+:[^@\s]+@[a-z0-9\-]+\.cache\.amazonaws\.com\b
+    fuzzy_pattern: \bredis://[^:\s]+:[^@\s]+@[a-z0-9\-]+\.(?:redis\.cache\.windows\.net|cache\.amazonaws\.com)\b
+    validation_info: Redis cloud connection strings (Azure/AWS)
+    confidence: 0.9
+  dynamodb_table_name:
+    id: dynamodb_table_name
+    type: dynamodb_table
+    pattern: \b[A-Za-z0-9\._-]{3,255}\b(?=.*(?:dynamodb|table))
+    fuzzy_pattern: \b[A-Za-z0-9\._\-]{3,255}\b
+    validation_info: DynamoDB table names, requires contextual validation
+    confidence: 0.5
+  cosmosdb_account:
+    id: cosmosdb_account
+    type: cosmosdb
+    pattern: \b[a-z0-9\-]{3,44}\.documents\.azure\.com\b
+    fuzzy_pattern: \b[a-z0-9\-]{3,44}\.documents\.azure\.com\b
+    validation_info: Azure Cosmos DB endpoint format
+    confidence: 0.95
+  webhook_signing_secret:
+    id: webhook_signing_secret
+    type: webhook_signing_secret
+    pattern: \bwhsec_[A-Za-z0-9+/]{40,64}={0,2}\b|\bsig_[A-Za-z0-9]{32,64}\b
+    fuzzy_pattern: \b(?:whsec|sig)[\s_]*[A-Za-z0-9+/]{32,64}={0,2}\b
+    validation_info: Webhook signing secrets (Stripe, GitHub, etc.)
+    confidence: 0.95
+  oauth_client_secret:
+    id: oauth_client_secret
+    type: oauth_client_secret
+    pattern: \bclient_secret[=:\s]*[A-Za-z0-9\-_]{20,128}\b
+    fuzzy_pattern: \bclient_secret[\s=:]*[A-Za-z0-9\-_]{20,128}\b
+    validation_info: OAuth client secrets
+    confidence: 0.9
+  oauth_refresh_token:
+    id: oauth_refresh_token
+    type: oauth_refresh_token
+    pattern: \brefresh_token[=:\s]*[A-Za-z0-9\-._~+/]{20,200}={0,2}\b
+    fuzzy_pattern: \brefresh_token[\s=:]*[A-Za-z0-9\-._~+/]{20,200}={0,2}\b
+    validation_info: OAuth refresh tokens
+    confidence: 0.9
+  jwt_secret:
+    id: jwt_secret
+    type: jwt_secret
+    pattern: \b(?:jwt_secret|jwt_key|signing_key)[=:\s]*[A-Za-z0-9+/]{32,128}={0,2}\b
+    fuzzy_pattern: \b(?:jwt_secret|jwt_key|signing_key)[\s=:]*[A-Za-z0-9+/]{32,128}={0,2}\b
+    validation_info: JWT signing secrets
+    confidence: 0.9
+  google_service_account:
+    id: google_service_account
+    type: google_service_account
+    pattern: \b[a-z0-9\-]+@[a-z0-9\-]+\.iam\.gserviceaccount\.com\b
+    fuzzy_pattern: \b[a-z0-9\-]+@[a-z0-9\-]+\.iam\.gserviceaccount\.com\b
+    validation_info: Google Cloud service account email format
+    confidence: 0.95
+  google_private_key:
+    id: google_private_key
+    type: google_private_key
+    pattern: '-----BEGIN PRIVATE KEY-----[A-Za-z0-9+/\n\r]{500,}={0,2}\n-----END PRIVATE
+      KEY-----'
+    fuzzy_pattern: '-----BEGIN PRIVATE KEY-----[\s\S]{500,}-----END PRIVATE KEY-----'
+    validation_info: Google Cloud service account private key
+    confidence: 0.95
+  azure_storage_key:
+    id: azure_storage_key
+    type: azure_storage_key
+    pattern: \b[A-Za-z0-9+/]{88}==\b
+    fuzzy_pattern: \b[A-Za-z0-9+/]{88}==\b
+    validation_info: Azure storage account keys (88 base64 chars + ==)
+    confidence: 0.9
+  azure_connection_string:
+    id: azure_connection_string
+    type: azure_connection_string
+    pattern: \bDefaultEndpointsProtocol=https;AccountName=[^;]+;AccountKey=[A-Za-z0-9+/]{88}==\b
+    fuzzy_pattern: \bDefaultEndpointsProtocol=https;AccountName=[^;]+;AccountKey=[A-Za-z0-9+/]{88}==\b
+    validation_info: Azure storage connection string format
+    confidence: 0.95
+  aws_s3_bucket:
+    id: aws_s3_bucket
+    type: aws_s3_bucket
+    pattern: \bs3://[a-z0-9\.\-]{3,63}\b|\b[a-z0-9\.\-]{3,63}\.s3\.amazonaws\.com\b
+    fuzzy_pattern: \bs3://[a-z0-9\.\-]{3,63}\b|\b[a-z0-9\.\-]{3,63}\.s3\.amazonaws\.com\b
+    validation_info: AWS S3 bucket names and URLs
+    confidence: 0.9
+  gcp_storage_bucket:
+    id: gcp_storage_bucket
+    type: gcp_storage_bucket
+    pattern: \bgs://[a-z0-9\.\-_]{3,222}\b|\b[a-z0-9\.\-_]{3,222}\.storage\.googleapis\.com\b
+    fuzzy_pattern: \bgs://[a-z0-9\.\-_]{3,222}\b|\b[a-z0-9\.\-_]{3,222}\.storage\.googleapis\.com\b
+    validation_info: Google Cloud Storage bucket names and URLs
+    confidence: 0.9
+  cloudflare_api_token:
+    id: cloudflare_api_token
+    type: cloudflare_token
+    pattern: \b[A-Za-z0-9\-_]{40}\b(?=.*cloudflare)
+    fuzzy_pattern: \b[A-Za-z0-9\-_]{40}\b
+    validation_info: Cloudflare API tokens, requires contextual validation
+    confidence: 0.6
+  vercel_token:
+    id: vercel_token
+    type: vercel_token
+    pattern: \bvercel_[A-Za-z0-9]{24}\b
+    fuzzy_pattern: \bvercel[\s_]*[A-Za-z0-9]{24}\b
+    validation_info: Vercel deployment tokens
+    confidence: 0.95
+  netlify_token:
+    id: netlify_token
+    type: netlify_token
+    pattern: \bnflk_[A-Za-z0-9_-]{40,64}\b
+    fuzzy_pattern: \bnflk[\s_]*[A-Za-z0-9_\-]{40,64}\b
+    validation_info: Netlify API tokens
+    confidence: 0.95
+  heroku_api_key:
+    id: heroku_api_key
+    type: heroku_api_key
+    pattern: \b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b(?=.*heroku)
+    fuzzy_pattern: \b[0-9a-f]{8}[\s\-]*[0-9a-f]{4}[\s\-]*[0-9a-f]{4}[\s\-]*[0-9a-f]{4}[\s\-]*[0-9a-f]{12}\b
+    validation_info: Heroku API keys (UUID format), requires contextual validation
+    confidence: 0.7
+  digitalocean_token:
+    id: digitalocean_token
+    type: digitalocean_token
+    pattern: \bdop_v1_[a-f0-9]{64}\b
+    fuzzy_pattern: \bdop_v1[\s_]*[a-f0-9]{64}\b
+    validation_info: DigitalOcean personal access tokens
+    confidence: 0.95
+  linode_token:
+    id: linode_token
+    type: linode_token
+    pattern: \b[a-f0-9]{64}\b(?=.*linode)
+    fuzzy_pattern: \b[a-f0-9]{64}\b
+    validation_info: Linode API tokens, requires contextual validation
+    confidence: 0.6
+  pusher_key:
+    id: pusher_key
+    type: pusher_key
+    pattern: \b[a-f0-9]{20}\b(?=.*pusher)|\bapp_id[=:\s]*[0-9]{6}\b
+    fuzzy_pattern: \b[a-f0-9]{20}\b|\bapp_id[\s=:]*[0-9]{6}\b
+    validation_info: Pusher application keys and IDs
+    confidence: 0.7
+  auth0_client_secret:
+    id: auth0_client_secret
+    type: auth0_client_secret
+    pattern: \b[A-Za-z0-9\-_]{64}\b(?=.*auth0)
+    fuzzy_pattern: \b[A-Za-z0-9\-_]{64}\b
+    validation_info: Auth0 client secrets, requires contextual validation
+    confidence: 0.6
+  okta_token:
+    id: okta_token
+    type: okta_token
+    pattern: \b[A-Za-z0-9]{42}\b(?=.*okta)
+    fuzzy_pattern: \b[A-Za-z0-9]{42}\b
+    validation_info: Okta API tokens, requires contextual validation
+    confidence: 0.6
+  algolia_api_key:
+    id: algolia_api_key
+    type: algolia_api_key
+    pattern: \b[a-f0-9]{32}\b(?=.*algolia)
+    fuzzy_pattern: \b[a-f0-9]{32}\b
+    validation_info: Algolia API keys, requires contextual validation
+    confidence: 0.6
+  mapbox_token:
+    id: mapbox_token
+    type: mapbox_token
+    pattern: \bpk\.[A-Za-z0-9]{60,}\b|\bsk\.[A-Za-z0-9]{60,}\b
+    fuzzy_pattern: \b(?:pk|sk)\.[A-Za-z0-9]{60,}\b
+    validation_info: Mapbox public (pk.) and secret (sk.) tokens
+    confidence: 0.95
+  sentry_dsn:
+    id: sentry_dsn
+    type: sentry_dsn
+    pattern: \bhttps://[a-f0-9]{32}@[a-z0-9\-]+\.ingest\.sentry\.io/[0-9]+\b
+    fuzzy_pattern: \bhttps://[a-f0-9]{32}@[a-z0-9\-]+\.ingest\.sentry\.io/[0-9]+\b
+    validation_info: Sentry Data Source Name format
+    confidence: 0.95
+  datadog_api_key:
+    id: datadog_api_key
+    type: datadog_api_key
+    pattern: \b[a-f0-9]{32}\b(?=.*datadog)
+    fuzzy_pattern: \b[a-f0-9]{32}\b
+    validation_info: Datadog API keys, requires contextual validation
+    confidence: 0.6
+  new_relic_key:
+    id: new_relic_key
+    type: newrelic_key
+    pattern: \bNRAL-[A-Za-z0-9]{42}\b|\b[a-f0-9]{40}\b(?=.*newrelic)
+    fuzzy_pattern: \bNRAL[\s\-]*[A-Za-z0-9]{42}\b|\b[a-f0-9]{40}\b
+    validation_info: New Relic license keys
+    confidence: 0.8
+  amplitude_api_key:
+    id: amplitude_api_key
+    type: amplitude_api_key
+    pattern: \b[a-f0-9]{32}\b(?=.*amplitude)
+    fuzzy_pattern: \b[a-f0-9]{32}\b
+    validation_info: Amplitude analytics API keys, requires contextual validation
+    confidence: 0.6
+  segment_write_key:
+    id: segment_write_key
+    type: segment_write_key
+    pattern: \b[A-Za-z0-9]{32,40}\b(?=.*segment)
+    fuzzy_pattern: \b[A-Za-z0-9]{32,40}\b
+    validation_info: Segment analytics write keys, requires contextual validation
+    confidence: 0.6
+  mixpanel_token:
+    id: mixpanel_token
+    type: mixpanel_token
+    pattern: \b[a-f0-9]{32}\b(?=.*mixpanel)
+    fuzzy_pattern: \b[a-f0-9]{32}\b
+    validation_info: Mixpanel project tokens, requires contextual validation
+    confidence: 0.6
+  encryption_key:
+    id: encryption_key
+    type: encryption_key
+    pattern: \b(?:encrypt|cipher|aes|des)[\s_]*(?:key|secret)[=:\s]*[A-Za-z0-9+/]{16,128}={0,2}\b
+    fuzzy_pattern: \b(?:encrypt|cipher|aes|des)[\s_]*(?:key|secret)[\s=:]*[A-Za-z0-9+/]{16,128}={0,2}\b
+    validation_info: Generic encryption keys and secrets
+    confidence: 0.8
+  database_password:
+    id: database_password
+    type: database_password
+    pattern: \b(?:password|pwd|pass)[=:\s]*[^;\s]{8,128}\b
+    fuzzy_pattern: \b(?:password|pwd|pass)[\s=:]*[^;\s]{8,128}\b
+    validation_info: Database passwords in connection strings
+    confidence: 0.7
+  anthropic_api_key:
+    id: anthropic_api_key
+    type: secret
+    pattern: \bsk-ant-api03-[A-Za-z0-9_-]{95}\b
+    fuzzy_pattern: \bsk-ant-api03-[A-Za-z0-9_-]{95}\b
+    validation_info: Anthropic Claude API keys starting with sk-ant-api03-
+    confidence: 0.95
+  groq_api_key:
+    id: groq_api_key
+    type: secret
+    pattern: \bgsk_[A-Za-z0-9]{50}\b
+    fuzzy_pattern: \bgsk_[A-Za-z0-9]{50}\b
+    validation_info: Groq API keys starting with gsk_
+    confidence: 0.95
+  github_personal_token:
+    id: github_personal_token
+    type: secret
+    pattern: \bghp_[A-Za-z0-9]{36}\b
+    fuzzy_pattern: \bghp_[A-Za-z0-9]{36}\b
+    validation_info: GitHub Personal Access Tokens starting with ghp_
+    confidence: 0.95
+  netlify_access_token_new:
+    id: netlify_access_token_new
+    type: secret
+    pattern: \bnfp_[A-Za-z0-9]{43}\b
+    fuzzy_pattern: \bnfp_[A-Za-z0-9]{43}\b
+    validation_info: Netlify Access Tokens starting with nfp_
+    confidence: 0.95
+  azure_client_secret:
+    id: azure_client_secret
+    type: secret
+    pattern: \bsuper_secret_[A-Za-z0-9_-]{8,}\b
+    fuzzy_pattern: \bsuper_secret_[A-Za-z0-9_-]{8,}\b
+    validation_info: Azure Client Secrets with super_secret_ prefix
+    confidence: 0.9

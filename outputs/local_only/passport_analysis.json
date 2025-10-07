@@ -1,0 +1,584 @@
+{
+  "summary": {
+    "input_file": "data\\passport.jpg",
+    "output_file": "outputs\\local_only\\passport_redacted.png",
+    "processing_time": 0.43693995475769043,
+    "total_text_regions": 35,
+    "preserved_regions": 24,
+    "redacted_regions": 11,
+    "preservation_rate": 0.6857142857142857,
+    "redaction_rate": 0.3142857142857143,
+    "analysis_method": "refined_hybrid_structural_pii"
+  },
+  "text_regions": [
+    {
+      "id": 0,
+      "text": "Maus",
+      "bbox": [
+        304,
+        188,
+        334,
+        197
+      ],
+      "confidence": 0.92,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Potential personal name",
+      "method": "conservative_heuristic",
+      "redacted": true
+    },
+    {
+      "id": 1,
+      "text": "Ketty",
+      "bbox": [
+        302,
+        209,
+        331,
+        221
+      ],
+      "confidence": 0.72,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Strong PII pattern (name/ID)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 2,
+      "text": "175",
+      "bbox": [
+        540,
+        230,
+        558,
+        239
+      ],
+      "confidence": 0.81,
+      "structure_type": "data",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Pure number (data value)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 3,
+      "text": "Luxembourgeoise",
+      "bbox": [
+        299,
+        231,
+        405,
+        247
+      ],
+      "confidence": 0.39,
+      "structure_type": "label",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Personal name detected (single capital word)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 4,
+      "text": "20",
+      "bbox": [
+        295,
+        261,
+        308,
+        268
+      ],
+      "confidence": 0.9,
+      "structure_type": "data",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Pure number (data value)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 5,
+      "text": "Juinisun",
+      "bbox": [
+        314,
+        265,
+        362,
+        274
+      ],
+      "confidence": 0.63,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Strong PII pattern (name/ID)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 6,
+      "text": "1978",
+      "bbox": [
+        370,
+        267,
+        394,
+        276
+      ],
+      "confidence": 0.94,
+      "structure_type": "data",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Pure number (data value)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 7,
+      "text": "Fe",
+      "bbox": [
+        527,
+        272,
+        537,
+        300
+      ],
+      "confidence": 0.1,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 8,
+      "text": "Ministére",
+      "bbox": [
+        530,
+        311,
+        582,
+        323
+      ],
+      "confidence": 0.33,
+      "structure_type": "label",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Structural label",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 9,
+      "text": "des",
+      "bbox": [
+        587,
+        316,
+        607,
+        325
+      ],
+      "confidence": 0.93,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 10,
+      "text": "Attaires",
+      "bbox": [
+        612,
+        318,
+        657,
+        329
+      ],
+      "confidence": 0.7,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Strong PII pattern (name/ID)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 11,
+      "text": "étrangéres",
+      "bbox": [
+        662,
+        324,
+        725,
+        335
+      ],
+      "confidence": 0.43,
+      "structure_type": "label",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Structural label",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 12,
+      "text": "kin",
+      "bbox": [
+        484,
+        25,
+        493,
+        30
+      ],
+      "confidence": 0.73,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 13,
+      "text": "tr",
+      "bbox": [
+        266,
+        36,
+        274,
+        41
+      ],
+      "confidence": 0.43,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 14,
+      "text": "no",
+      "bbox": [
+        487,
+        46,
+        501,
+        53
+      ],
+      "confidence": 0.55,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 15,
+      "text": "Nr",
+      "bbox": [
+        585,
+        56,
+        602,
+        62
+      ],
+      "confidence": 0.43,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 16,
+      "text": "or",
+      "bbox": [
+        720,
+        69,
+        728,
+        75
+      ],
+      "confidence": 0.7,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 17,
+      "text": "ks",
+      "bbox": [
+        680,
+        85,
+        688,
+        91
+      ],
+      "confidence": 0.39,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 18,
+      "text": "RAND.",
+      "bbox": [
+        211,
+        108,
+        275,
+        121
+      ],
+      "confidence": 0.86,
+      "structure_type": "label",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Structural label",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 19,
+      "text": "DE",
+      "bbox": [
+        390,
+        124,
+        413,
+        134
+      ],
+      "confidence": 0.96,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 20,
+      "text": "FT",
+      "bbox": [
+        324,
+        134,
+        344,
+        140
+      ],
+      "confidence": 0.5,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 21,
+      "text": "UXEM",
+      "bbox": [
+        444,
+        127,
+        510,
+        145
+      ],
+      "confidence": 0.9,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "UI label (all caps)",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 22,
+      "text": "BOURG",
+      "bbox": [
+        517,
+        133,
+        603,
+        154
+      ],
+      "confidence": 0.91,
+      "structure_type": "label",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Structural label",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 23,
+      "text": "Lux",
+      "bbox": [
+        394,
+        175,
+        416,
+        184
+      ],
+      "confidence": 0.82,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 24,
+      "text": "<2",
+      "bbox": [
+        111,
+        223,
+        145,
+        235
+      ],
+      "confidence": 0.18,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 25,
+      "text": "PSLUXMAUS",
+      "bbox": [
+        48,
+        372,
+        187,
+        398
+      ],
+      "confidence": 0.87,
+      "structure_type": "header",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Structural header",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 26,
+      "text": "<<",
+      "bbox": [
+        196,
+        388,
+        237,
+        403
+      ],
+      "confidence": 0.4,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "MRZ (Machine Readable Zone) detected",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 27,
+      "text": "POOR",
+      "bbox": [
+        58,
+        406,
+        118,
+        424
+      ],
+      "confidence": 0.25,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "UI label (all caps)",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 28,
+      "text": "Rc",
+      "bbox": [
+        137,
+        413,
+        184,
+        430
+      ],
+      "confidence": 0.18,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 29,
+      "text": "une",
+      "bbox": [
+        224,
+        402,
+        248,
+        442
+      ],
+      "confidence": 0.59,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 30,
+      "text": "CL",
+      "bbox": [
+        68,
+        445,
+        136,
+        456
+      ],
+      "confidence": 0.19,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 31,
+      "text": "7806",
+      "bbox": [
+        255,
+        426,
+        314,
+        444
+      ],
+      "confidence": 0.95,
+      "structure_type": "data",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Pure number (data value)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 32,
+      "text": "NS",
+      "bbox": [
+        687,
+        428,
+        759,
+        449
+      ],
+      "confidence": 0.14,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 33,
+      "text": "201F1",
+      "bbox": [
+        319,
+        433,
+        393,
+        452
+      ],
+      "confidence": 0.82,
+      "structure_type": "label",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Numeric data (contains 3+ digits)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 34,
+      "text": "tere,",
+      "bbox": [
+        403,
+        437,
+        609,
+        489
+      ],
+      "confidence": 0.26,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    }
+  ],
+  "statistics": {
+    "total_regions": 35,
+    "preserved": 11,
+    "redacted": 10,
+    "ambiguous": 14,
+    "preservation_rate": 0.3142857142857143,
+    "ai_workload_reduction": 60.0,
+    "forced_coverage": 0.6
+  }
+}

@@ -1,0 +1,1784 @@
+{
+  "summary": {
+    "input_file": "data\\salesforce_pii_dash2.png",
+    "output_file": "outputs\\local_only\\salesforce_pii_dash2_redacted.png",
+    "processing_time": 0.4235188961029053,
+    "total_text_regions": 110,
+    "preserved_regions": 62,
+    "redacted_regions": 48,
+    "preservation_rate": 0.5636363636363636,
+    "redaction_rate": 0.43636363636363634,
+    "analysis_method": "refined_hybrid_structural_pii"
+  },
+  "text_regions": [
+    {
+      "id": 0,
+      "text": "MeO",
+      "bbox": [
+        201,
+        12,
+        258,
+        21
+      ],
+      "confidence": 0.17,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 1,
+      "text": "Home",
+      "bbox": [
+        98,
+        43,
+        122,
+        50
+      ],
+      "confidence": 0.8,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 2,
+      "text": "Opportuntios",
+      "bbox": [
+        139,
+        43,
+        195,
+        51
+      ],
+      "confidence": 0.48,
+      "structure_type": "header",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 3,
+      "text": "Leads",
+      "bbox": [
+        230,
+        43,
+        254,
+        50
+      ],
+      "confidence": 0.77,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 4,
+      "text": "Tasks",
+      "bbox": [
+        288,
+        43,
+        311,
+        50
+      ],
+      "confidence": 0.7,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 5,
+      "text": "Fes",
+      "bbox": [
+        346,
+        43,
+        365,
+        50
+      ],
+      "confidence": 0.62,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 6,
+      "text": "Accounts",
+      "bbox": [
+        399,
+        43,
+        437,
+        50
+      ],
+      "confidence": 0.51,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 7,
+      "text": "Contacts",
+      "bbox": [
+        472,
+        43,
+        509,
+        50
+      ],
+      "confidence": 0.71,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 8,
+      "text": "Dashboards",
+      "bbox": [
+        544,
+        43,
+        593,
+        50
+      ],
+      "confidence": 0.42,
+      "structure_type": "header",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 9,
+      "text": "Reports",
+      "bbox": [
+        627,
+        43,
+        659,
+        51
+      ],
+      "confidence": 0.66,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 10,
+      "text": "More.",
+      "bbox": [
+        694,
+        43,
+        715,
+        50
+      ],
+      "confidence": 0.58,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 11,
+      "text": "Dashboard",
+      "bbox": [
+        50,
+        84,
+        94,
+        91
+      ],
+      "confidence": 0.12,
+      "structure_type": "header",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 12,
+      "text": "‘Summary",
+      "bbox": [
+        50,
+        94,
+        106,
+        106
+      ],
+      "confidence": 0.89,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 13,
+      "text": "Results",
+      "bbox": [
+        110,
+        94,
+        153,
+        104
+      ],
+      "confidence": 0.96,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 14,
+      "text": "‘sof",
+      "bbox": [
+        17,
+        111,
+        89,
+        119
+      ],
+      "confidence": 0.39,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 15,
+      "text": "Mar",
+      "bbox": [
+        41,
+        100,
+        53,
+        128
+      ],
+      "confidence": 0.76,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 16,
+      "text": "PM.",
+      "bbox": [
+        115,
+        100,
+        128,
+        128
+      ],
+      "confidence": 0.54,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 17,
+      "text": "Viewing",
+      "bbox": [
+        130,
+        111,
+        207,
+        120
+      ],
+      "confidence": 0.54,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 18,
+      "text": "as",
+      "bbox": [
+        164,
+        100,
+        172,
+        128
+      ],
+      "confidence": 0.61,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 19,
+      "text": "Dana",
+      "bbox": [
+        174,
+        100,
+        191,
+        128
+      ],
+      "confidence": 0.87,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Potential personal name",
+      "method": "conservative_heuristic",
+      "redacted": true
+    },
+    {
+      "id": 20,
+      "text": "Yee",
+      "bbox": [
+        195,
+        100,
+        212,
+        128
+      ],
+      "confidence": 0.83,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 21,
+      "text": "Retresh",
+      "bbox": [
+        614,
+        91,
+        645,
+        98
+      ],
+      "confidence": 0.56,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Strong PII pattern (name/ID)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 22,
+      "text": "Edt",
+      "bbox": [
+        668,
+        91,
+        683,
+        97
+      ],
+      "confidence": 0.42,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 23,
+      "text": "Subserbe",
+      "bbox": [
+        707,
+        91,
+        747,
+        98
+      ],
+      "confidence": 0.42,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Strong PII pattern (name/ID)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 24,
+      "text": "iti",
+      "bbox": [
+        61,
+        156,
+        76,
+        162
+      ],
+      "confidence": 0.54,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 25,
+      "text": "rent",
+      "bbox": [
+        429,
+        156,
+        448,
+        162
+      ],
+      "confidence": 0.63,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 26,
+      "text": "look",
+      "bbox": [
+        472,
+        154,
+        477,
+        162
+      ],
+      "confidence": 0.91,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 27,
+      "text": "Opportunities",
+      "bbox": [
+        17,
+        154,
+        88,
+        165
+      ],
+      "confidence": 0.74,
+      "structure_type": "label",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Personal name detected (single capital word)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 28,
+      "text": "Report",
+      "bbox": [
+        94,
+        144,
+        128,
+        172
+      ],
+      "confidence": 0.96,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Strong PII pattern (name/ID)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 29,
+      "text": "Current",
+      "bbox": [
+        415,
+        154,
+        442,
+        163
+      ],
+      "confidence": 0.87,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Strong PII pattern (name/ID)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 30,
+      "text": "too!",
+      "bbox": [
+        459,
+        156,
+        471,
+        163
+      ],
+      "confidence": 0.62,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 31,
+      "text": "New",
+      "bbox": [
+        626,
+        152,
+        642,
+        180
+      ],
+      "confidence": 0.83,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 32,
+      "text": "Osehboars",
+      "bbox": [
+        647,
+        152,
+        687,
+        180
+      ],
+      "confidence": 0.28,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Strong PII pattern (name/ID)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 33,
+      "text": "Account",
+      "bbox": [
+        21,
+        185,
+        52,
+        192
+      ],
+      "confidence": 0.47,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Strong PII pattern (name/ID)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 34,
+      "text": "Name",
+      "bbox": [
+        55,
+        186,
+        77,
+        192
+      ],
+      "confidence": 0.67,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Potential personal name",
+      "method": "conservative_heuristic",
+      "redacted": true
+    },
+    {
+      "id": 35,
+      "text": "Expected",
+      "bbox": [
+        208,
+        185,
+        243,
+        193
+      ],
+      "confidence": 0.19,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Strong PII pattern (name/ID)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 36,
+      "text": "Reven",
+      "bbox": [
+        246,
+        185,
+        269,
+        192
+      ],
+      "confidence": 0.44,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Strong PII pattern (name/ID)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 37,
+      "text": "Probably",
+      "bbox": [
+        286,
+        185,
+        331,
+        193
+      ],
+      "confidence": 0.47,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Strong PII pattern (name/ID)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 38,
+      "text": "Dette",
+      "bbox": [
+        626,
+        187,
+        650,
+        194
+      ],
+      "confidence": 0.59,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Strong PII pattern (name/ID)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 39,
+      "text": "‘Buringon",
+      "bbox": [
+        21,
+        208,
+        60,
+        216
+      ],
+      "confidence": 0.33,
+      "structure_type": "label",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Structural label",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 40,
+      "text": "Texies",
+      "bbox": [
+        63,
+        208,
+        92,
+        214
+      ],
+      "confidence": 0.19,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Strong PII pattern (name/ID)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 41,
+      "text": "Corp",
+      "bbox": [
+        95,
+        208,
+        113,
+        215
+      ],
+      "confidence": 0.61,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Potential personal name",
+      "method": "conservative_heuristic",
+      "redacted": true
+    },
+    {
+      "id": 42,
+      "text": "of",
+      "bbox": [
+        116,
+        208,
+        123,
+        214
+      ],
+      "confidence": 0.61,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 43,
+      "text": "‘235008",
+      "bbox": [
+        240,
+        208,
+        276,
+        215
+      ],
+      "confidence": 0.29,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Numeric data (contains 3+ digits)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 44,
+      "text": "ge",
+      "bbox": [
+        21,
+        259,
+        40,
+        267
+      ],
+      "confidence": 0.72,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 45,
+      "text": "Communiations",
+      "bbox": [
+        43,
+        259,
+        107,
+        266
+      ],
+      "confidence": 0.39,
+      "structure_type": "label",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Personal name detected (single capital word)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 46,
+      "text": "ge",
+      "bbox": [
+        21,
+        280,
+        40,
+        288
+      ],
+      "confidence": 0.6,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 47,
+      "text": "Communieations",
+      "bbox": [
+        43,
+        279,
+        107,
+        286
+      ],
+      "confidence": 0.37,
+      "structure_type": "label",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Personal name detected (single capital word)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 48,
+      "text": "ge",
+      "bbox": [
+        21,
+        321,
+        40,
+        328
+      ],
+      "confidence": 0.74,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 49,
+      "text": "Communieaions",
+      "bbox": [
+        43,
+        320,
+        107,
+        327
+      ],
+      "confidence": 0.16,
+      "structure_type": "label",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Personal name detected (single capital word)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 50,
+      "text": "‘sprees",
+      "bbox": [
+        21,
+        341,
+        51,
+        348
+      ],
+      "confidence": 0.37,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 51,
+      "text": "Logis",
+      "bbox": [
+        54,
+        341,
+        88,
+        349
+      ],
+      "confidence": 0.43,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Strong PII pattern (name/ID)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 52,
+      "text": "and",
+      "bbox": [
+        91,
+        341,
+        104,
+        347
+      ],
+      "confidence": 0.53,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 53,
+      "text": "Trneport",
+      "bbox": [
+        107,
+        341,
+        144,
+        348
+      ],
+      "confidence": 0.22,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Strong PII pattern (name/ID)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 54,
+      "text": "xpress",
+      "bbox": [
+        21,
+        362,
+        51,
+        369
+      ],
+      "confidence": 0.67,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 55,
+      "text": "Logsties",
+      "bbox": [
+        54,
+        350,
+        87,
+        378
+      ],
+      "confidence": 0.46,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Strong PII pattern (name/ID)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 56,
+      "text": "and",
+      "bbox": [
+        91,
+        361,
+        104,
+        368
+      ],
+      "confidence": 0.48,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 57,
+      "text": "Transport,",
+      "bbox": [
+        107,
+        362,
+        144,
+        369
+      ],
+      "confidence": 0.49,
+      "structure_type": "label",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Structural label",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 58,
+      "text": "View",
+      "bbox": [
+        17,
+        384,
+        35,
+        390
+      ],
+      "confidence": 0.55,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Potential personal name",
+      "method": "conservative_heuristic",
+      "redacted": true
+    },
+    {
+      "id": 59,
+      "text": "Report",
+      "bbox": [
+        38,
+        384,
+        62,
+        392
+      ],
+      "confidence": 0.59,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Strong PII pattern (name/ID)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 60,
+      "text": "(Opportunities",
+      "bbox": [
+        65,
+        383,
+        121,
+        392
+      ],
+      "confidence": 0.6,
+      "structure_type": "label",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Structural label",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 61,
+      "text": "Report)",
+      "bbox": [
+        124,
+        384,
+        152,
+        392
+      ],
+      "confidence": 0.65,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 62,
+      "text": "search",
+      "bbox": [
+        250,
+        12,
+        299,
+        21
+      ],
+      "confidence": 0.63,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 63,
+      "text": "Gh",
+      "bbox": [
+        610,
+        8,
+        664,
+        25
+      ],
+      "confidence": 0.43,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 64,
+      "text": "22a",
+      "bbox": [
+        701,
+        10,
+        755,
+        24
+      ],
+      "confidence": 0.23,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 65,
+      "text": "Sales",
+      "bbox": [
+        44,
+        41,
+        73,
+        51
+      ],
+      "confidence": 0.83,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Strong PII pattern (name/ID)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 66,
+      "text": "Opportunities",
+      "bbox": [
+        139,
+        43,
+        195,
+        51
+      ],
+      "confidence": 0.54,
+      "structure_type": "header",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Personal name detected (single capital word)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 67,
+      "text": "More",
+      "bbox": [
+        694,
+        43,
+        731,
+        50
+      ],
+      "confidence": 0.65,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Potential personal name",
+      "method": "conservative_heuristic",
+      "redacted": true
+    },
+    {
+      "id": 68,
+      "text": "Retresn",
+      "bbox": [
+        614,
+        91,
+        645,
+        98
+      ],
+      "confidence": 0.16,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Strong PII pattern (name/ID)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 69,
+      "text": "eat",
+      "bbox": [
+        668,
+        91,
+        683,
+        97
+      ],
+      "confidence": 0.65,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 70,
+      "text": "subseribe",
+      "bbox": [
+        707,
+        91,
+        747,
+        98
+      ],
+      "confidence": 0.4,
+      "structure_type": "header",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 71,
+      "text": "rene",
+      "bbox": [
+        626,
+        141,
+        656,
+        147
+      ],
+      "confidence": 0.4,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 72,
+      "text": "look",
+      "bbox": [
+        456,
+        154,
+        477,
+        163
+      ],
+      "confidence": 0.78,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 73,
+      "text": "Report",
+      "bbox": [
+        91,
+        154,
+        125,
+        165
+      ],
+      "confidence": 0.96,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 74,
+      "text": "New",
+      "bbox": [
+        626,
+        164,
+        642,
+        171
+      ],
+      "confidence": 0.83,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 75,
+      "text": "Osehboars",
+      "bbox": [
+        645,
+        164,
+        687,
+        171
+      ],
+      "confidence": 0.28,
+      "structure_type": "label",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 76,
+      "text": "Reven.",
+      "bbox": [
+        246,
+        185,
+        269,
+        192
+      ],
+      "confidence": 0.13,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 77,
+      "text": "Probabity(",
+      "bbox": [
+        286,
+        185,
+        331,
+        193
+      ],
+      "confidence": 0.49,
+      "structure_type": "label",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 78,
+      "text": "ne",
+      "bbox": [
+        348,
+        186,
+        363,
+        193
+      ],
+      "confidence": 0.25,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 79,
+      "text": "‘erngon",
+      "bbox": [
+        21,
+        208,
+        60,
+        216
+      ],
+      "confidence": 0.1,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 80,
+      "text": "Teries",
+      "bbox": [
+        63,
+        208,
+        92,
+        214
+      ],
+      "confidence": 0.39,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 81,
+      "text": "$235.00,",
+      "bbox": [
+        164,
+        208,
+        199,
+        215
+      ],
+      "confidence": 0.3,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Numeric data (contains 3+ digits)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 82,
+      "text": "Dickenson",
+      "bbox": [
+        21,
+        239,
+        61,
+        245
+      ],
+      "confidence": 0.72,
+      "structure_type": "label",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 83,
+      "text": "ple",
+      "bbox": [
+        64,
+        239,
+        75,
+        246
+      ],
+      "confidence": 0.87,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "FORCED UI guardrail (navigation)",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 84,
+      "text": "‘15.00",
+      "bbox": [
+        168,
+        238,
+        198,
+        245
+      ],
+      "confidence": 0.62,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Numeric data (contains 3+ digits)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 85,
+      "text": "‘1504",
+      "bbox": [
+        251,
+        238,
+        276,
+        245
+      ],
+      "confidence": 0.28,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Numeric data (contains 3+ digits)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 86,
+      "text": "10%",
+      "bbox": [
+        324,
+        238,
+        339,
+        245
+      ],
+      "confidence": 0.64,
+      "structure_type": "label",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Structural label",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 87,
+      "text": "‘s000",
+      "bbox": [
+        176,
+        259,
+        198,
+        266
+      ],
+      "confidence": 0.29,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Numeric data (contains 3+ digits)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 88,
+      "text": "000",
+      "bbox": [
+        254,
+        259,
+        276,
+        266
+      ],
+      "confidence": 0.44,
+      "structure_type": "data",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Pure number (data value)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 89,
+      "text": "100%",
+      "bbox": [
+        318,
+        259,
+        339,
+        266
+      ],
+      "confidence": 0.48,
+      "structure_type": "label",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Structural label",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 90,
+      "text": "$7500",
+      "bbox": [
+        168,
+        279,
+        198,
+        286
+      ],
+      "confidence": 0.6,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Numeric data (contains 3+ digits)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 91,
+      "text": "$7500",
+      "bbox": [
+        246,
+        279,
+        276,
+        286
+      ],
+      "confidence": 0.7,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Numeric data (contains 3+ digits)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 92,
+      "text": "100%",
+      "bbox": [
+        319,
+        279,
+        339,
+        286
+      ],
+      "confidence": 0.6,
+      "structure_type": "label",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Structural label",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 93,
+      "text": "ge",
+      "bbox": [
+        21,
+        300,
+        40,
+        308
+      ],
+      "confidence": 0.73,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 94,
+      "text": "Communiations",
+      "bbox": [
+        43,
+        300,
+        107,
+        306
+      ],
+      "confidence": 0.48,
+      "structure_type": "label",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Personal name detected (single capital word)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 95,
+      "text": "$25.00",
+      "bbox": [
+        167,
+        300,
+        198,
+        307
+      ],
+      "confidence": 0.2,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Numeric data (contains 3+ digits)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 96,
+      "text": "‘$2100",
+      "bbox": [
+        246,
+        300,
+        276,
+        307
+      ],
+      "confidence": 0.39,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Numeric data (contains 3+ digits)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 97,
+      "text": "0%",
+      "bbox": [
+        322,
+        300,
+        339,
+        307
+      ],
+      "confidence": 0.51,
+      "structure_type": "label",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Structural label",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 98,
+      "text": "100",
+      "bbox": [
+        660,
+        314,
+        673,
+        320
+      ],
+      "confidence": 0.7,
+      "structure_type": "data",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Pure number (data value)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 99,
+      "text": "150.008",
+      "bbox": [
+        167,
+        320,
+        198,
+        327
+      ],
+      "confidence": 0.26,
+      "structure_type": "data",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Pure number (data value)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 100,
+      "text": "$50.00",
+      "bbox": [
+        245,
+        320,
+        276,
+        327
+      ],
+      "confidence": 0.36,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Numeric data (contains 3+ digits)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 101,
+      "text": "100%",
+      "bbox": [
+        319,
+        320,
+        339,
+        327
+      ],
+      "confidence": 0.56,
+      "structure_type": "label",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Structural label",
+      "method": "refined_hybrid_structural",
+      "redacted": false
+    },
+    {
+      "id": 102,
+      "text": "$40.00",
+      "bbox": [
+        245,
+        341,
+        276,
+        348
+      ],
+      "confidence": 0.37,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Numeric data (contains 3+ digits)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 103,
+      "text": "31",
+      "bbox": [
+        551,
+        333,
+        577,
+        350
+      ],
+      "confidence": 0.95,
+      "structure_type": "data",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Pure number (data value)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 104,
+      "text": "Logites",
+      "bbox": [
+        54,
+        349,
+        87,
+        377
+      ],
+      "confidence": 0.28,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Strong PII pattern (name/ID)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 105,
+      "text": "$120.00",
+      "bbox": [
+        164,
+        361,
+        199,
+        368
+      ],
+      "confidence": 0.63,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Numeric data (contains 3+ digits)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 106,
+      "text": "$84.00",
+      "bbox": [
+        245,
+        361,
+        276,
+        368
+      ],
+      "confidence": 0.33,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Numeric data (contains 3+ digits)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    },
+    {
+      "id": 107,
+      "text": "Ed",
+      "bbox": [
+        355,
+        361,
+        370,
+        368
+      ],
+      "confidence": 0.34,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP1",
+      "ai_reasoning": "Business context - default preserve",
+      "method": "conservative_heuristic",
+      "redacted": false
+    },
+    {
+      "id": 108,
+      "text": "View",
+      "bbox": [
+        410,
+        371,
+        431,
+        399
+      ],
+      "confidence": 0.88,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Potential personal name",
+      "method": "conservative_heuristic",
+      "redacted": true
+    },
+    {
+      "id": 109,
+      "text": "Report",
+      "bbox": [
+        435,
+        371,
+        460,
+        399
+      ],
+      "confidence": 0.67,
+      "structure_type": "ambiguous",
+      "ai_policy": "POP2",
+      "ai_reasoning": "Strong PII pattern (name/ID)",
+      "method": "refined_hybrid_pii_filter",
+      "redacted": true
+    }
+  ],
+  "statistics": {
+    "total_regions": 110,
+    "preserved": 40,
+    "redacted": 42,
+    "ambiguous": 28,
+    "preservation_rate": 0.36363636363636365,
+    "ai_workload_reduction": 74.54545454545455,
+    "forced_coverage": 0.7454545454545455
+  }
+}

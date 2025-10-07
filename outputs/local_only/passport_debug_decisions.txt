@@ -1,0 +1,186 @@
+================================================================================
+DETAILED REDACTION DECISIONS: passport
+================================================================================
+
+Region   0: POP2 | content         | 'Maus                                    '
+           Bbox: (304, 188, 334, 197)
+           Reason: Potential personal name
+           Method: conservative_heuristic
+--------------------------------------------------------------------------------
+Region   1: POP2 | content         | 'Ketty                                   '
+           Bbox: (302, 209, 331, 221)
+           Reason: Strong PII pattern (name/ID)
+           Method: refined_hybrid_pii_filter
+--------------------------------------------------------------------------------
+Region   2: POP2 | table_cell      | '175                                     '
+           Bbox: (540, 230, 558, 239)
+           Reason: Pure number (data value)
+           Method: refined_hybrid_pii_filter
+--------------------------------------------------------------------------------
+Region   3: POP2 | table_cell      | 'Luxembourgeoise                         '
+           Bbox: (299, 231, 405, 247)
+           Reason: Personal name detected (single capital word)
+           Method: refined_hybrid_pii_filter
+--------------------------------------------------------------------------------
+Region   4: POP2 | table_cell      | '20                                      '
+           Bbox: (295, 261, 308, 268)
+           Reason: Pure number (data value)
+           Method: refined_hybrid_pii_filter
+--------------------------------------------------------------------------------
+Region   5: POP2 | table_cell      | 'Juinisun                                '
+           Bbox: (314, 265, 362, 274)
+           Reason: Strong PII pattern (name/ID)
+           Method: refined_hybrid_pii_filter
+--------------------------------------------------------------------------------
+Region   6: POP2 | table_cell      | '1978                                    '
+           Bbox: (370, 267, 394, 276)
+           Reason: Pure number (data value)
+           Method: refined_hybrid_pii_filter
+--------------------------------------------------------------------------------
+Region   7: POP1 | table_cell      | 'Fe                                      '
+           Bbox: (527, 272, 537, 300)
+           Reason: Business context - default preserve
+           Method: conservative_heuristic
+--------------------------------------------------------------------------------
+Region   8: POP1 | table_cell      | 'Ministére                               '
+           Bbox: (530, 311, 582, 323)
+           Reason: Structural label
+           Method: refined_hybrid_structural
+--------------------------------------------------------------------------------
+Region   9: POP1 | table_cell      | 'des                                     '
+           Bbox: (587, 316, 607, 325)
+           Reason: Business context - default preserve
+           Method: conservative_heuristic
+--------------------------------------------------------------------------------
+Region  10: POP2 | table_cell      | 'Attaires                                '
+           Bbox: (612, 318, 657, 329)
+           Reason: Strong PII pattern (name/ID)
+           Method: refined_hybrid_pii_filter
+--------------------------------------------------------------------------------
+Region  11: POP1 | content         | 'étrangéres                              '
+           Bbox: (662, 324, 725, 335)
+           Reason: Structural label
+           Method: refined_hybrid_structural
+--------------------------------------------------------------------------------
+Region  12: POP1 | navigation      | 'kin                                     '
+           Bbox: (484, 25, 493, 30)
+           Reason: FORCED UI guardrail (navigation)
+           Method: refined_hybrid_structural
+--------------------------------------------------------------------------------
+Region  13: POP1 | navigation      | 'tr                                      '
+           Bbox: (266, 36, 274, 41)
+           Reason: FORCED UI guardrail (navigation)
+           Method: refined_hybrid_structural
+--------------------------------------------------------------------------------
+Region  14: POP1 | navigation      | 'no                                      '
+           Bbox: (487, 46, 501, 53)
+           Reason: FORCED UI guardrail (navigation)
+           Method: refined_hybrid_structural
+--------------------------------------------------------------------------------
+Region  15: POP1 | navigation      | 'Nr                                      '
+           Bbox: (585, 56, 602, 62)
+           Reason: FORCED UI guardrail (navigation)
+           Method: refined_hybrid_structural
+--------------------------------------------------------------------------------
+Region  16: POP1 | navigation      | 'or                                      '
+           Bbox: (720, 69, 728, 75)
+           Reason: FORCED UI guardrail (navigation)
+           Method: refined_hybrid_structural
+--------------------------------------------------------------------------------
+Region  17: POP1 | navigation      | 'ks                                      '
+           Bbox: (680, 85, 688, 91)
+           Reason: FORCED UI guardrail (navigation)
+           Method: refined_hybrid_structural
+--------------------------------------------------------------------------------
+Region  18: POP1 | content         | 'RAND.                                   '
+           Bbox: (211, 108, 275, 121)
+           Reason: Structural label
+           Method: refined_hybrid_structural
+--------------------------------------------------------------------------------
+Region  19: POP1 | table_cell      | 'DE                                      '
+           Bbox: (390, 124, 413, 134)
+           Reason: Business context - default preserve
+           Method: conservative_heuristic
+--------------------------------------------------------------------------------
+Region  20: POP1 | table_cell      | 'FT                                      '
+           Bbox: (324, 134, 344, 140)
+           Reason: Business context - default preserve
+           Method: conservative_heuristic
+--------------------------------------------------------------------------------
+Region  21: POP1 | table_cell      | 'UXEM                                    '
+           Bbox: (444, 127, 510, 145)
+           Reason: UI label (all caps)
+           Method: conservative_heuristic
+--------------------------------------------------------------------------------
+Region  22: POP1 | table_cell      | 'BOURG                                   '
+           Bbox: (517, 133, 603, 154)
+           Reason: Structural label
+           Method: refined_hybrid_structural
+--------------------------------------------------------------------------------
+Region  23: POP1 | table_cell      | 'Lux                                     '
+           Bbox: (394, 175, 416, 184)
+           Reason: Business context - default preserve
+           Method: conservative_heuristic
+--------------------------------------------------------------------------------
+Region  24: POP1 | content         | '<2                                      '
+           Bbox: (111, 223, 145, 235)
+           Reason: Business context - default preserve
+           Method: conservative_heuristic
+--------------------------------------------------------------------------------
+Region  25: POP1 | table_cell      | 'PSLUXMAUS                               '
+           Bbox: (48, 372, 187, 398)
+           Reason: Structural header
+           Method: refined_hybrid_structural
+--------------------------------------------------------------------------------
+Region  26: POP2 | content         | '<<                                      '
+           Bbox: (196, 388, 237, 403)
+           Reason: MRZ (Machine Readable Zone) detected
+           Method: refined_hybrid_pii_filter
+--------------------------------------------------------------------------------
+Region  27: POP1 | content         | 'POOR                                    '
+           Bbox: (58, 406, 118, 424)
+           Reason: UI label (all caps)
+           Method: conservative_heuristic
+--------------------------------------------------------------------------------
+Region  28: POP1 | content         | 'Rc                                      '
+           Bbox: (137, 413, 184, 430)
+           Reason: Business context - default preserve
+           Method: conservative_heuristic
+--------------------------------------------------------------------------------
+Region  29: POP1 | content         | 'une                                     '
+           Bbox: (224, 402, 248, 442)
+           Reason: Business context - default preserve
+           Method: conservative_heuristic
+--------------------------------------------------------------------------------
+Region  30: POP1 | table_cell      | 'CL                                      '
+           Bbox: (68, 445, 136, 456)
+           Reason: Business context - default preserve
+           Method: conservative_heuristic
+--------------------------------------------------------------------------------
+Region  31: POP2 | table_cell      | '7806                                    '
+           Bbox: (255, 426, 314, 444)
+           Reason: Pure number (data value)
+           Method: refined_hybrid_pii_filter
+--------------------------------------------------------------------------------
+Region  32: POP1 | table_cell      | 'NS                                      '
+           Bbox: (687, 428, 759, 449)
+           Reason: Business context - default preserve
+           Method: conservative_heuristic
+--------------------------------------------------------------------------------
+Region  33: POP2 | content         | '201F1                                   '
+           Bbox: (319, 433, 393, 452)
+           Reason: Numeric data (contains 3+ digits)
+           Method: refined_hybrid_pii_filter
+--------------------------------------------------------------------------------
+Region  34: POP1 | table_cell      | 'tere,                                   '
+           Bbox: (403, 437, 609, 489)
+           Reason: Business context - default preserve
+           Method: conservative_heuristic
+--------------------------------------------------------------------------------
+
+================================================================================
+SUMMARY:
+  Total regions: 35
+  Preserved (POP1): 24
+  Redacted (POP2/3): 11
+================================================================================
